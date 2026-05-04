@@ -471,3 +471,5 @@ Dokument zawiera odpowiedzi…            ❌ No draft banner
 - [INF-005: Changelog Following Keep a Changelog](./INF-005-changelog-keepachangelog.md) — `✅ Zaadresowane` items must have a matching `CHANGELOG.md` entry; extended descriptions live under `docs/changelog/`.
 - [INF-006: Jira Task Standard](./INF-006-jira-task-standard.md) — questions linked from the client document point at tickets that follow INF-006.
 - [INF-004: GitLab Merge Request Policy](./INF-004-gitlab-merge-request-policy.md) — the merge / release path that makes "addressed" real.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

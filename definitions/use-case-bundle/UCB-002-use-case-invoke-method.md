@@ -84,3 +84,5 @@ UseCase class "CreateUserUseCase" must have an __invoke method.
 3. **Consistency**: All UseCases share the same interface pattern, making the codebase predictable and easier to navigate.
 
 4. **Framework Integration**: Symfony and other frameworks can automatically invoke UseCase classes as controllers or command handlers when they implement `__invoke()`.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

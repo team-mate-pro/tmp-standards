@@ -143,3 +143,5 @@ class CachedRepository extends AbstractRepository
 3. **Design by Contract**: Subtypes must respect preconditions, postconditions, and invariants defined by the parent type.
 
 4. **Dependency Injection**: LSP is the foundation of DI — swapping implementations must not break consumers.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

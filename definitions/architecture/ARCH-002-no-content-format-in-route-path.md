@@ -146,3 +146,5 @@ public function generateSettlementXlsxAction(): Response { }
 4. **Format Extensibility**: Adding a new format (e.g. PNG preview) requires no route changes — just a new `Accept` header value.
 
 5. **ARCH-001 Alignment**: Format suffixes like `-pdf` or actions like `/export-csv` violate ARCH-001's rule against verbs and non-resource segments in paths.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

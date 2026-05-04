@@ -363,3 +363,5 @@ src/components/AppUserAvatar.vue
 5. **Analytics**: Enable component-level tracking without modifying business logic.
 
 6. **Consistency**: Standard approach across all components ensures predictable DOM structure.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

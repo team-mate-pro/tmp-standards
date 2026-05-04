@@ -143,3 +143,5 @@ final readonly class FakturowniaService implements FakturowniaServiceInterface
 4. **Architecture Boundaries**: DIP enforces clean layer separation — domain doesn't know about infrastructure.
 
 5. **Framework Independence**: Business logic doesn't depend on Doctrine, Symfony, or any specific framework component.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

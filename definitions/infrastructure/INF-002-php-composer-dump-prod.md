@@ -174,3 +174,5 @@ composer require symfony/dotenv
 | `.env.local.php` loading | ~0.1ms |
 
 For high-traffic applications, this optimization compounds significantly across thousands of requests.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

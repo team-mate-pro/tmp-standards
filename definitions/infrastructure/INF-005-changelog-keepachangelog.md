@@ -393,3 +393,5 @@ Stary algorytm nie obsługiwał rabatów grupowych i promocji czasowych łączni
 
 - [INF-004: GitLab Merge Request Policy](./INF-004-gitlab-merge-request-policy.md) - merge request policy
 - [INF-001: Local Development Makefile](./INF-001-infrastructure-local-makefile.md) - local project standards
+
+<!-- bump: 2026-05-04T20:56:07Z -->

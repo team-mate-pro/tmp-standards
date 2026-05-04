@@ -423,3 +423,5 @@ Czasem nie wysyłają się SMS-y.     ❌
 
 - [INF-004: GitLab Merge Request Policy](./INF-004-gitlab-merge-request-policy.md) — the merge-request policy referenced in DoD
 - [INF-005: Changelog Following Keep a Changelog](./INF-005-changelog-keepachangelog.md) — the changelog entry is part of DoD
+
+<!-- bump: 2026-05-04T20:56:07Z -->

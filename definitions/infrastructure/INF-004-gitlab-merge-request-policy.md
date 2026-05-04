@@ -324,3 +324,5 @@ done
 
 - [INF-003: CI/CD Pipeline Docker GitLab](./INF-003-cicd-pipeline-docker-gitlab.md) - Pipeline configuration
 - [INF-001: Local Development Makefile](./INF-001-infrastructure-local-makefile.md) - Local `make check` parity
+
+<!-- bump: 2026-05-04T20:56:07Z -->

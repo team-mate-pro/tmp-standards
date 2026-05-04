@@ -208,3 +208,5 @@ Even in these cases, prefer creating a simple DTO with serialization groups.
 3. **Testability**: UseCase and serialization tested independently
 4. **Maintainability**: Field changes require single-point modification
 5. **API Documentation**: Serialization groups integrate with OpenAPI generation
+
+<!-- bump: 2026-05-04T20:56:07Z -->

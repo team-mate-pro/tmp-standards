@@ -212,3 +212,5 @@ Each should be a separate service: `WebhookEventRouter`, `PaymentStatusService`,
 4. **Reusability**: Focused classes can be reused in different contexts without dragging unrelated dependencies.
 
 5. **Reduced Merge Conflicts**: When multiple developers work on different concerns, they won't collide on the same file.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

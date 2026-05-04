@@ -439,3 +439,5 @@ glab variable set VM_IP_ADDRESS --value "10.0.0.1" --protected --repo "group/pro
 4. **Separate app/proxy builds**: Independent build jobs allow proxy-only or app-only deploys, reducing build times when only one service changes.
 
 5. **Sequential dependencies on protected branches**: Static analysis → functional tests → build → deploy. Each stage depends on the previous passing, ensuring quality gates before deployment.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

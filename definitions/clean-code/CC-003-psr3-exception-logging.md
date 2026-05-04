@@ -291,3 +291,5 @@ Unexpected throwables belong at `error` or `critical` so alerting rules fire.
 - [Monolog — Exception handling](https://github.com/Seldaek/monolog/blob/main/doc/01-usage.md)
 - [Sentry for PHP — Capturing exceptions via Monolog handler](https://docs.sentry.io/platforms/php/guides/monolog/)
 - [CC-002: Fail Fast](CC-002-fail-fast.md)
+
+<!-- bump: 2026-05-04T20:56:07Z -->

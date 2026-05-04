@@ -147,3 +147,5 @@ Remember to update any route references if method names are used elsewhere.
 2. **Code Navigation**: Easy to identify action methods in large controllers
 3. **Separation of Concerns**: Clear boundary between endpoint handlers and internal helpers
 4. **Team Alignment**: All developers follow the same naming pattern
+
+<!-- bump: 2026-05-04T20:56:07Z -->

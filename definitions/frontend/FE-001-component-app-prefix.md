@@ -244,3 +244,5 @@ src/components/chat/Message.vue
 5. **Onboarding**: New developers quickly understand the component ownership and architecture.
 
 6. **Consistency**: Uniform naming across the entire codebase improves maintainability.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

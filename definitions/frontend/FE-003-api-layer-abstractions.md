@@ -308,3 +308,5 @@ pages/
 - **Testability** — components can be unit tested by mocking `/api/` functions
 - **Discoverability** — all API calls are in one place, making it easy to audit HTTP usage
 - **Architectural clarity** — clear separation between data access and presentation logic
+
+<!-- bump: 2026-05-04T20:56:07Z -->

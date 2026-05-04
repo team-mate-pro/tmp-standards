@@ -193,3 +193,5 @@ tests/_Data/TestDouble/TestHttpException.php
 This standard works with:
 - `team-mate-pro/use-case-bundle` - provides validated request patterns
 - PHPUnit 11+ with `#[Test]` attributes
+
+<!-- bump: 2026-05-04T20:56:07Z -->

@@ -265,3 +265,5 @@ public function checkAvailabilityAction(): JsonResponse { }
 4. **Discoverability**: Noun-based routes naturally map to API documentation and client code generation.
 
 5. **Cacheability**: GET requests on noun-based routes are naturally cacheable; verb-based routes break HTTP caching semantics.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

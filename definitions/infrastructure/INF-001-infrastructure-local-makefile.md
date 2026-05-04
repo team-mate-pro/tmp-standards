@@ -353,3 +353,5 @@ Common Aliases:
 4. **Documentation**: Self-documenting targets via `make help` reduce need for external docs.
 
 5. **Modularity**: Shared make includes from `team-mate-pro/make` reduce duplication across projects.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

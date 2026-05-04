@@ -180,3 +180,5 @@ Persistence should happen in:
 ## Exception
 
 Test fixtures and seeders may use factories with persistence for convenience, but production code must follow this standard.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

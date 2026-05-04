@@ -202,3 +202,5 @@ if ($isBusinessCustomer) {
 3. **Decoupling**: Each behavior variant is isolated in its own class, making it easier to understand and modify independently.
 
 4. **Framework Alignment**: Symfony's tagged services (`#[AutoconfigureTag]`) natively support handler registries.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

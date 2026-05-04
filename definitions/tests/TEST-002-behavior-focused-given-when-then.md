@@ -388,3 +388,5 @@ final class OrderServiceTest extends TestCase
 ## Reference Implementation
 
 - [`AddressCoordinatesListenerTest.php`](https://github.com/team-mate-pro/gate-backend/blob/main/tests/Unit/EventListener/AddressCoordinatesListenerTest.php) — exemplary test class following all rules of this standard.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

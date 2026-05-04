@@ -286,3 +286,5 @@ The bundle includes `tools/run-if-modified.sh` script that:
 3. **Discoverability**: `make help` shows all available test commands.
 4. **CI/CD Parity**: Same scripts run locally and in pipelines.
 5. **Isolation**: Each test suite can be run independently.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

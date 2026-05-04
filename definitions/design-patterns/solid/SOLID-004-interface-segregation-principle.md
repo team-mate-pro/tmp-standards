@@ -143,3 +143,5 @@ class OfferFileImporterSk implements FileImporterInterface
 4. **Clear Contracts**: Small interfaces clearly communicate the role a consumer expects.
 
 5. **CQRS Alignment**: Separating read (stats queries) from write (repository CRUD) interfaces naturally follows CQRS principles.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

@@ -405,3 +405,5 @@ public function __invoke(TransferFundsDtoInterface $dto): Result
 
 - Martin Fowler: [Fail Fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)
 - Martin Fowler: [Replace Nested Conditional with Guard Clauses](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
+
+<!-- bump: 2026-05-04T20:56:07Z -->

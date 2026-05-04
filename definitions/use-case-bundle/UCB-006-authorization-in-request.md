@@ -236,3 +236,5 @@ The only acceptable use of security checks in Controller is for:
 - These are class-level or method-level attributes, not inline checks
 
 Even then, prefer moving complex permission logic to Request's `securityCheck()` method.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

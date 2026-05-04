@@ -246,3 +246,5 @@ Together they establish the authorization boundary:
 ## Exception
 
 There are no exceptions to this rule. All authorization must happen before the UseCase is invoked.
+
+<!-- bump: 2026-05-04T20:56:07Z -->

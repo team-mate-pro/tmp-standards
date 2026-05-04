@@ -110,3 +110,5 @@ Modules/{Module}/UseCase/{UseCaseName}/
 3. **Single Responsibility**: The interface defines the contract (what data is needed), while implementations handle how that data is obtained (HTTP request, CLI input, message queue payload).
 
 4. **PHPStan Compliance**: The `UseCaseParameterMustBeInterfaceRule` enforces this standard at static analysis time, preventing violations from reaching production.
+
+<!-- bump: 2026-05-04T20:56:07Z -->
