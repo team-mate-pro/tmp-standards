@@ -44,6 +44,7 @@ Only actual **enforceable rules** get identifiers.
 |---------|----------|
 | `ARCH`  | Architecture - REST API design standards |
 | `CC`    | Clean Code - general coding best practices |
+| `DP`    | Design Patterns - GoF / persistence / domain patterns (e.g. Repository) |
 | `FE`    | Frontend - Vue/Nuxt component standards |
 | `INF`   | Infrastructure - local development, CI/CD, tooling |
 | `SOLID` | Design Patterns - SOLID principles |

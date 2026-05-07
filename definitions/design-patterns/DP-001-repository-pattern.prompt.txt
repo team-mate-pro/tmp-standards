@@ -1,0 +1,69 @@
+Check if the codebase follows DP-001: Repository Pattern.
+
+RULE: Persistence concerns (Doctrine ORM, DBAL, ElasticSearch, Redis, raw SQL) must be confined to concrete Repository implementations. Repository interfaces and everything above them (UseCase, Service, Domain, Controller, Entity) must depend only on domain-shaped abstractions.
+
+SEARCH FOR VIOLATIONS:
+
+1. **DP-001.1: Domain Vocabulary in the Interface**
+   - Find files matching `*RepositoryInterface.php` (or `*ReaderInterface.php`, `*ViewQueryInterface.php`).
+   - Flag methods named after persistence operations rather than domain intent: `createQueryBuilder`, `executeDql`, `nativeQuery`, `getMetadata`, `flush` exposed as a public concern, etc.
+
+2. **DP-001.2: No Persistence Types in the Interface Signature**
+   - In every `*RepositoryInterface.php`, scan parameter and return types and the `use` block.
+   - Flag any of:
+     - `Doctrine\ORM\EntityManagerInterface`
+     - `Doctrine\ORM\QueryBuilder`
+     - `Doctrine\ORM\Query`
+     - `Doctrine\DBAL\Connection`
+     - `Doctrine\DBAL\Statement` / `Result`
+     - `Doctrine\Common\Collections\Collection` / `ArrayCollection` (as parameter or return type)
+     - `Doctrine\ORM\EntityRepository` (as injected dependency)
+     - `Elastica\*`, `Predis\*`, `Aws\DynamoDb\*`
+     - Any helper whose own signatures take `QueryBuilder` / `Connection` (e.g. `AccessFilterBuilder::apply(QueryBuilder, ...)`) — using it as an interface parameter re-introduces Doctrine through the back door.
+
+3. **DP-001.3: Persistence Technology Stays in the Concrete Implementation**
+   - Concrete repositories (classes that `implements *RepositoryInterface` and live in a `Repository/` directory) are the **only** place allowed to depend on the persistence stack. This is a positive rule used to validate refactors — do not flag concrete repos for owning Doctrine.
+
+4. **DP-001.4: No EntityManagerInterface (or Equivalent) Above the Repository**
+   - Scan files under `src/**/UseCase/**/*UseCase.php`, `src/**/Service/**/*.php` (excluding repositories), `src/**/Controller/**/*.php`, `src/**/Entity/**/*.php`, `src/**/Domain/**/*.php`.
+   - Flag any constructor parameter or property typed:
+     - `Doctrine\ORM\EntityManagerInterface`
+     - `Doctrine\Persistence\ManagerRegistry`
+     - `Doctrine\Persistence\ObjectManager`
+     - `Doctrine\DBAL\Connection`
+     - `Doctrine\ORM\EntityRepository`
+   - Flag any call `$this->em->getRepository(<EntityClass>::class)` outside of a repository class.
+
+5. **DP-001.5: One Persistence Layer per Module**
+   - Each module (`src/Modules/<Module>/`) has its own `Repository/` namespace. Flag a repository inside module A whose `from(<Entity>::class, ...)` references an `Entity` that lives in module B's namespace, when module B already exposes its own `*RepositoryInterface`. (This is the cross-module ORM-leak pattern.)
+   - Heuristic: a Doctrine query inside `App\Modules\Finance\...\Repository\*` selecting `App\Modules\TeamManagement\Player\Entity\Player` is a smell unless module B explicitly does not provide that read.
+
+6. **DP-001.6: Decorators Implement the Same Interface**
+   - Files matching `Cached*Repository.php` or any `#[AsDecorator(decorates: *RepositoryInterface::class)]` must:
+     - `implements <SameRepositoryInterface>`
+     - Inject the inner via the **interface**, not the concrete class (`#[AutowireDecorated] private FooRepositoryInterface $inner`).
+     - Not introduce extra public methods beyond the interface, nor add framework-specific parameters to existing ones.
+
+7. **DP-001.7: No Pseudo-Repositories Disguised as Services**
+   - Find classes whose name ends with `Service` (or live in `Service/`) that:
+     - inject `EntityManagerInterface` or `Connection`, AND
+     - expose multiple methods named `find*` / `query*` / `get*` that immediately call `createQueryBuilder` / `createNativeQuery`.
+   - Flag them: they are repositories with a wrong label. Suggest splitting into `*Reader` / `*Repository` interfaces with a thin `*Service` orchestrator on top if any non-persistence behavior exists.
+
+8. **DP-001.8: Return Domain Objects, Never Persistence Proxies**
+   - Flag interfaces whose methods declare return types of `Collection`, `ArrayCollection`, `LazyCriteriaCollection`, `Statement`, `Result`, `Iterator` over Doctrine internals.
+   - Acceptable returns: domain entities, `array`, `iterable<T>`, project-owned `PaginatedCollection<T>`, `null`.
+
+ALLOWED EXCEPTIONS (do not flag):
+- Doctrine migrations (`migrations/Version*.php`).
+- Doctrine event listeners / subscribers / type converters.
+- Data fixtures (`tests/_Data/DataFixtures/`, `Core/DataFixtures/`).
+- DQL/SQL purger utilities used in test bootstrap.
+- One-shot CLI maintenance commands that explicitly manipulate schema state (e.g. ReBAC bootstrap, OpenFGA setup) — these may inject `EntityManagerInterface` directly when the operation is irreducibly schema-level. Such classes should carry a class-level comment justifying the exception.
+- The Repository implementations themselves (`*Repository.php` under a `Repository/` directory) — they are *supposed* to depend on Doctrine.
+
+OUTPUT FORMAT:
+- Group findings by sub-rule identifier (DP-001.1 through DP-001.8).
+- For each finding: file path with line number, the offending snippet, one short sentence on why it violates the rule, and a suggested remediation (e.g. "Move `EntityManagerInterface` into `DoctrineFooRepository` constructor; expose `findOneByEmail(string): ?Foo` on `FooRepositoryInterface`").
+- If a project-wide pattern is found (the same violation in many places — typical for DP-001.2 / DP-001.4), summarise count + sample files instead of listing every occurrence.
+- Mark as PASS if no violations found.

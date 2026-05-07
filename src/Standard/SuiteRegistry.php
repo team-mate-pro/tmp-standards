@@ -11,6 +11,7 @@ final class SuiteRegistry
         'php-sf-app' => [
             'ARCH-001', 'ARCH-002',
             'CC-001',
+            'DP-001',
             'SOLID-001', 'SOLID-002', 'SOLID-003', 'SOLID-004', 'SOLID-005',
             'INF-001', 'INF-002', 'INF-003',
             'TEST-001', 'TEST-002',

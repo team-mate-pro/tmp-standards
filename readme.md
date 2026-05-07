@@ -102,7 +102,10 @@ The standard name can be extended with a longer description.
 
 | Prefix | Category |
 |--------|----------|
+| `ARCH` | Architecture - REST API design standards |
 | `CC`   | Clean Code - general coding best practices |
+| `DP`   | Design Patterns - GoF / persistence / domain patterns (e.g. Repository) |
+| `FE`   | Frontend - Vue/Nuxt component standards |
 | `INF`  | Infrastructure - local development, CI/CD, tooling |
 | `SOLID` | Design Patterns - SOLID principles |
 | `TEST` | Tests - test structure and patterns |
@@ -123,6 +126,7 @@ Each standard definition should clearly specify:
 | [CC-001](definitions/clean-code/CC-001-no-persist-in-creational-patterns.md) | No Persistence in Creational Patterns | AI |
 | [CC-002](definitions/clean-code/CC-002-fail-fast.md) | Fail Fast | AI |
 | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) | PSR-3 Exception Logging Context | PHPSTAN + AI |
+| [DP-001](definitions/design-patterns/DP-001-repository-pattern.md) | Repository Pattern | AI |
 | [INF-001](definitions/infrastructure/INF-001-infrastructure-local-makefile.md) | Local Development Makefile | SCRIPT |
 | [INF-005](definitions/infrastructure/INF-005-changelog-keepachangelog.md) | Changelog (Keep a Changelog) | AI |
 | [INF-006](definitions/infrastructure/INF-006-jira-task-standard.md) | Jira Task Standard | AI + MANUAL |

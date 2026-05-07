@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Standard **DP-001: Repository Pattern** (`definitions/design-patterns/DP-001-repository-pattern.md` + `.prompt.txt`) — formalizuje granicę między warstwą aplikacji (UseCase/Service/Domain) a warstwą persystencji: typy z Doctrine ORM/DBAL (`EntityManagerInterface`, `QueryBuilder`, `Connection`, `Doctrine\Common\Collection`, helpery typowane przez `QueryBuilder`) muszą zostać zamknięte w konkretnych implementacjach repozytoriów; interfejsy repozytoriów posługują się słownikiem domenowym i nie ujawniają technologii. 8 podreguł (DP-001.1–DP-001.8) z naciskiem na zakaz „pseudo-repozytoriów” w klasach `*Service` oraz na decoratory zachowujące kontrakt interfejsu. Sprawdzane przez AI prompt.
+- Nowy prefix kategorii `DP` (Design Patterns — wzorce GoF / persystencja / domena) dodany do tabeli prefixów w `CLAUDE.md` i `readme.md`.
+
 ## [1.5.0] - 2026-05-04
 
 ### Added
