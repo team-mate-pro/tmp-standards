@@ -136,6 +136,7 @@ Each standard definition should clearly specify:
 | [SOLID-003](definitions/design-patterns/solid/SOLID-003-liskov-substitution-principle.md) | Liskov Substitution Principle (LSP) | AI |
 | [SOLID-004](definitions/design-patterns/solid/SOLID-004-interface-segregation-principle.md) | Interface Segregation Principle (ISP) | AI |
 | [SOLID-005](definitions/design-patterns/solid/SOLID-005-dependency-inversion-principle.md) | Dependency Inversion Principle (DIP) | AI |
+| [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) | No Anonymous Classes | AI |
 | [UCB-001](definitions/use-case-bundle/UCB-001-use-case-abstract-dto.md) | UseCase Parameters Must Be Interfaces | PHPSTAN |
 | [UCB-002](definitions/use-case-bundle/UCB-002-use-case-invoke-method.md) | UseCase Must Have Invoke Method | PHPSTAN |
 | [UCB-003](definitions/use-case-bundle/UCB-003-no-auth-in-use-case.md) | No Authorization in UseCase Layer | AI |
