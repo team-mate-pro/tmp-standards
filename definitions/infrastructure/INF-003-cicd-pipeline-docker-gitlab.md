@@ -69,10 +69,15 @@ Static analysis jobs run automatically on:
 - Open Merge Requests (`merge_request_event`)
 - Pushes to protected branches (`main`, `master`, `stage`)
 
+Checks are skipped for `HOTFIX:` and `RELEASE:` commits. Both carry work that was verified
+before the commit was made, and both are meant to reach production without waiting on a rerun.
+Note this covers the check jobs only — `RELEASE:` still publishes libraries, whereas `HOTFIX:`
+deliberately does not (see `templates/library/publish.yml`).
+
 ```yaml
 .rules_for_tests: &rules_for_tests
   rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
+    - if: '$CI_COMMIT_TITLE =~ /^(HOTFIX|RELEASE):/'
       when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
