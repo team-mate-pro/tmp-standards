@@ -64,7 +64,8 @@ tmp-standards/
 │       ├── UCB-002-use-case-invoke-method.md
 │       ├── UCB-003-no-auth-in-use-case.md
 │       ├── UCB-004-controller-must-use-response-method.md
-│       └── UCB-005-controller-action-method-suffix.md
+│       ├── UCB-005-controller-action-method-suffix.md
+│       └── UCB-007-no-nested-use-case.md
 ├── src/                            # Source code
 │   ├── Command/                    # Symfony console commands
 │   │   ├── RunStandardCommand.php
@@ -143,6 +144,7 @@ Each standard definition should clearly specify:
 | [UCB-003](definitions/use-case-bundle/UCB-003-no-auth-in-use-case.md) | No Authorization in UseCase Layer | AI |
 | [UCB-004](definitions/use-case-bundle/UCB-004-controller-must-use-response-method.md) | Controller Must Use $this->response() | MANUAL |
 | [UCB-005](definitions/use-case-bundle/UCB-005-controller-action-method-suffix.md) | Controller Action Methods Must Have "Action" Suffix | PHPSTAN |
+| [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) | UseCase Must Not Depend on Another UseCase | PHPSTAN |
 
 ## Console Commands
 
@@ -284,6 +286,7 @@ includes:
 | `ControllerActionMethodSuffixRule` | `controller.actionMethodSuffix` | [UCB-005](definitions/use-case-bundle/UCB-005-controller-action-method-suffix.md) |
 | `PsrLoggerExceptionContextKeyRule` | `logger.exceptionContextKey` | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) |
 | `NoSuperglobalAccessRule` | `superglobal.directAccess`, `superglobal.envFunctionCall` | [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) |
+| `NoNestedUseCaseRule` | `useCase.nestedUseCase` | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) |
 
 ### Disabling Rules
 

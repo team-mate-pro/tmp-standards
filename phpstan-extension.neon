@@ -23,3 +23,8 @@ services:
         class: TeamMatePro\TmpStandards\PHPStan\Rules\NoSuperglobalAccessRule
         tags:
             - phpstan.rules.rule
+
+    -
+        class: TeamMatePro\TmpStandards\PHPStan\Rules\NoNestedUseCaseRule
+        tags:
+            - phpstan.rules.rule

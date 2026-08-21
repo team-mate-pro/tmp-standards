@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-08-21
+
+### Added
+- Standard **UCB-007: UseCase Must Not Depend on Another UseCase** (`definitions/use-case-bundle/UCB-007-no-nested-use-case.md`) — use case jest liściem warstwy aplikacyjnej: nie wstrzykuje, nie trzyma w polu ani nie tworzy przez `new` innego use case'a. 4 podreguły (UCB-007.1–UCB-007.4): zakaz wstrzyknięcia w konstruktorze, zakaz w polu/sygnaturze metody, zakaz `new SomeUseCase()`, orkiestracja po stronie wywołującego. Uzasadnienie: jeden use case = jedna intencja biznesowa, a wywołanie drugiego zamienia klasę w orkiestrator; „reuse” przez use case jest pozorny (współdzielone są zwykle 2–3 linie, a ciągnie się za nimi cały DTO, walidacja, granica transakcji i obiekt wyniku); zagnieżdżenie daje dwie granice transakcji w jednym wywołaniu, więc błąd wewnętrznego zostawia zewnętrzny w połowie zaaplikowany; test use case'a A zaczyna się wywalać przy zmianie B; krawędzie UseCase → UseCase szybko zamykają się w cykl, który Symfony zgłasza jako circular reference przy kompilacji kontenera, daleko od przyczyny; oraz zagnieżdżenie zaszywa kolejność na sztywno, więc CLI nie odpali samej pierwszej połowy. Rozwiązania: orkiestracja w Controllerze/Command, wspólna logika wyciągnięta do serwisu, albo druga intencja jako listener na event domenowy.
+- Reguła PHPStan `NoNestedUseCaseRule` (identyfikator `useCase.nestedUseCase`) egzekwująca UCB-007 wraz z testem i fixture'ami; zarejestrowana w `phpstan-extension.neon`. Klasa jest traktowana jako use case, gdy jej nazwa kończy się na `UseCase` **albo** namespace zawiera segment `UseCase`; zależność jest traktowana jako use case wyłącznie po sufiksie nazwy (`*UseCase`, `*UseCaseInterface`) — namespace `UseCase\` zawiera zwykle również interfejsy DTO i obiekty wyniku, które są dozwolonymi zależnościami.
+
 ## [1.6.0] - 2026-08-21
 
 ### Added
