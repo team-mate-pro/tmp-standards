@@ -1,0 +1,53 @@
+You are reviewing PHP code against standard CC-004: No Superglobals — Inject Configuration.
+
+STANDARD
+Application code must not read or write global state directly. Configuration values arrive as
+constructor dependencies (Symfony `#[Autowire('%env(VAR)%')]` or bound container parameters);
+HTTP input arrives through the `Request` object. Superglobals and env functions are allowed only
+in the framework bootstrap.
+
+RULES TO CHECK
+
+1. **CC-004.1: No Superglobal Access**: no `$_ENV`, `$_SERVER`, `$_GET`, `$_POST`, `$_REQUEST`,
+   `$_COOKIE`, `$_SESSION`, `$_FILES`, `$GLOBALS` in application code (read or write).
+2. **CC-004.2: No `getenv()` / `putenv()`**: environment variables are read by the framework, once.
+   `putenv()` mutates process-wide state and is never acceptable in application code.
+3. **CC-004.3: Configuration Is a Constructor Dependency**: environment values must be typed
+   constructor arguments — `#[Autowire('%env(int:APP_ORDER_VERSION)%')]`, `#[Autowire('%env(bool:FLAG)%')]`,
+   or a `bind` in `config/services.yaml`. Typed env processors (`bool:`, `int:`, `float:`, `json:`, `csv:`)
+   replace `filter_var()` / manual casts at the call site.
+4. **CC-004.4: Request Data Comes From `Request`**: HTTP input is read from a `Request` argument or
+   `RequestStack` (`$request->query`, `->request`, `->cookies`, `->files`, `->getClientIp()`),
+   never from `$_GET` / `$_POST` / `$_SERVER`. Entities must never read the request — the caller passes
+   the value in.
+
+EXEMPT FROM ALL RULES
+`public/index.php`, `bin/console`, `src/Kernel.php`, `tests/bootstrap.php`, and generated/vendor code.
+
+HOW TO REVIEW
+
+1. Grep the project for `$_ENV`, `$_SERVER`, `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE`, `$_SESSION`,
+   `$_FILES`, `$GLOBALS`, `getenv(`, `putenv(` under `src/` (skip the exempt files above).
+2. For each hit, identify the class layer (entity / use case / service / controller / listener / command).
+3. Decide the correct replacement:
+   - environment value -> constructor argument with `#[Autowire('%env(TYPE:VAR)%')]`, using the env
+     processor matching the cast currently done at the call site;
+   - HTTP input in a controller -> `Request` argument;
+   - HTTP input deeper in the stack -> value passed down from the controller/use case DTO, not `RequestStack`;
+   - value used by an entity -> passed into the entity method or constructor by its caller.
+4. Flag every write to global state (`$_SERVER['X'] = …`, `putenv(…)`) separately — those are the
+   highest-severity findings in long-running workers.
+5. Group findings by environment variable so a repeated `$_ENV['APP_X']` becomes one recommendation.
+
+OUTPUT FORMAT
+
+For each violation report:
+- File and line
+- Which rule is violated (CC-004.1 through CC-004.4)
+- The offending expression
+- The concrete replacement (exact `#[Autowire(...)]` / `Request` call to use)
+
+End with:
+- A table of every environment variable found, with the env processor to use (`int:`, `bool:`, `json:`, none)
+- The count of violations per rule
+- The 3 files with the highest violation density (migrate those first)

@@ -126,6 +126,7 @@ Each standard definition should clearly specify:
 | [CC-001](definitions/clean-code/CC-001-no-persist-in-creational-patterns.md) | No Persistence in Creational Patterns | AI |
 | [CC-002](definitions/clean-code/CC-002-fail-fast.md) | Fail Fast | AI |
 | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) | PSR-3 Exception Logging Context | PHPSTAN + AI |
+| [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) | No Superglobals — Inject Configuration | PHPSTAN + AI |
 | [DP-001](definitions/design-patterns/DP-001-repository-pattern.md) | Repository Pattern | AI |
 | [INF-001](definitions/infrastructure/INF-001-infrastructure-local-makefile.md) | Local Development Makefile | SCRIPT |
 | [INF-005](definitions/infrastructure/INF-005-changelog-keepachangelog.md) | Changelog (Keep a Changelog) | AI |
@@ -282,6 +283,7 @@ includes:
 | `UseCaseParameterMustBeInterfaceRule` | `useCase.parameterMustBeInterface` | [UCB-001](definitions/use-case-bundle/UCB-001-use-case-abstract-dto.md) |
 | `ControllerActionMethodSuffixRule` | `controller.actionMethodSuffix` | [UCB-005](definitions/use-case-bundle/UCB-005-controller-action-method-suffix.md) |
 | `PsrLoggerExceptionContextKeyRule` | `logger.exceptionContextKey` | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) |
+| `NoSuperglobalAccessRule` | `superglobal.directAccess`, `superglobal.envFunctionCall` | [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) |
 
 ### Disabling Rules
 
