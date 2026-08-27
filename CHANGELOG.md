@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-08-27
+
+### Added
+- Reguła PHPStan `NoAnonymousClassRule` (identyfikatory `class.anonymousImplementsInterface`, `class.anonymous`) egzekwująca TEST-004.1 i TEST-004.2 wraz z testem i fixture'ami; zarejestrowana w `phpstan-extension.neon`. Anonimowa klasa z klauzulą `implements` jest błędem zawsze; anonimowa klasa bez interfejsu — gdy ma konstruktor, właściwość, więcej niż jedną metodę albo metodę o ciele dłuższym niż jedna instrukcja (wyjątek TEST-004.5 wbudowany w regułę). Detekcja przez atrybut węzła `anonymousClass`, nie `Class_::isAnonymous()`, który w PHPStan zawsze zwraca `false` (phpstan#6214).
+- Sekcja *Tooling* w `definitions/tests/TEST-004-no-anonymous-classes.md` zaktualizowana: standard ma twardy gate w tym bundlu, nie tylko enforcement AI-promptem.
+
 ## [1.7.0] - 2026-08-21
 
 ### Added

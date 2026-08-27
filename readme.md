@@ -287,6 +287,7 @@ includes:
 | `PsrLoggerExceptionContextKeyRule` | `logger.exceptionContextKey` | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) |
 | `NoSuperglobalAccessRule` | `superglobal.directAccess`, `superglobal.envFunctionCall` | [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) |
 | `NoNestedUseCaseRule` | `useCase.nestedUseCase` | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) |
+| `NoAnonymousClassRule` | `class.anonymousImplementsInterface`, `class.anonymous` | [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) |
 
 ### Disabling Rules
 

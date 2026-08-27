@@ -6,10 +6,11 @@
 
 | Method | Command |
 |--------|---------|
+| **PHPStan** | `NoAnonymousClassRule` (this bundle, enabled via `phpstan-extension.neon`) |
 | **AI** | `claude -p "$(cat vendor/team-mate-pro/tmp-standards/definitions/tests/TEST-004-no-anonymous-classes.prompt.txt)" --cwd .` |
 
-> No off-the-shelf static analysis rule enforces this — see [Tooling](#tooling) for why and for
-> the two-line custom rule you can drop into a project that wants a hard gate.
+> No *off-the-shelf* static analysis rule enforces this — see [Tooling](#tooling). This bundle
+> ships its own: `TeamMatePro\TmpStandards\PHPStan\Rules\NoAnonymousClassRule`.
 
 ## Definition
 
@@ -253,42 +254,27 @@ There is **no ready-made static analysis rule** for this at the time of writing:
 | PHPMD | No rule. |
 | Rector | Can *create* anonymous classes; does not forbid them. |
 
-Enforcement is therefore **AI-prompt based** (see [Check Method](#check-method)). A project that
-wants a hard gate needs a custom PHPStan rule, in the shape of the four rules already in this
-bundle:
+This bundle therefore ships its own rule —
+`TeamMatePro\TmpStandards\PHPStan\Rules\NoAnonymousClassRule`, registered in
+`phpstan-extension.neon` and active in every project that requires `team-mate-pro/tmp-standards`.
+It reports two identifiers:
 
-```php
-final class NoAnonymousClassRule implements Rule
-{
-    public function getNodeType(): string
-    {
-        return Class_::class;
-    }
+| Identifier | Trigger |
+|---|---|
+| `class.anonymousImplementsInterface` | anonymous class with an `implements` clause (TEST-004.1) |
+| `class.anonymous` | anonymous class with a constructor, a property, more than one method, or a method body longer than one statement (TEST-004.2) |
 
-    public function processNode(Node $node, Scope $scope): array
-    {
-        // NOT $node->isAnonymous(): PHPStan names anonymous classes
-        // `AnonymousClassXXXX` before rules see them, so isAnonymous()
-        // always returns false. The node attribute is the reliable signal.
-        // See https://github.com/phpstan/phpstan/issues/6214
-        if ($node->getAttribute('anonymousClass') !== true) {
-            return [];
-        }
+The TEST-004.5 exemption is built in: an anonymous class with no constructor, no state and at
+most one single-statement method is not reported.
 
-        return [
-            RuleErrorBuilder::message('Anonymous class — give it a name and its own file.')
-                ->identifier('class.anonymous')
-                ->tip('See: https://github.com/team-mate-pro/tmp-standards/blob/main/definitions/tests/TEST-004-no-anonymous-classes.md')
-                ->build(),
-        ];
-    }
-}
-```
+Implementation note — the rule checks `$node->getAttribute('anonymousClass')`, **not**
+`$node->isAnonymous()`: PHPStan names anonymous classes `AnonymousClassXXXX` before rules see
+them, so `isAnonymous()` always returns false ([phpstan#6214](https://github.com/phpstan/phpstan/issues/6214)).
 
-Two practical notes before wiring it up:
+Two practical notes for a project adopting it:
 
-- Scope it to `tests/` first. That is where the pattern is dense; production code usually has
-  few enough occurrences to fix by hand.
+- Existing violations belong in `ignoreErrors` by identifier and path, not in a lowered
+  strictness — fix them as the files are touched.
 - A project whose `phpstan.dist.neon` analyses only `src` must add `tests` to `paths` first,
   or the rule will never see the code it exists for.
 

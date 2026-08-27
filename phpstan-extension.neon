@@ -28,3 +28,8 @@ services:
         class: TeamMatePro\TmpStandards\PHPStan\Rules\NoNestedUseCaseRule
         tags:
             - phpstan.rules.rule
+
+    -
+        class: TeamMatePro\TmpStandards\PHPStan\Rules\NoAnonymousClassRule
+        tags:
+            - phpstan.rules.rule
