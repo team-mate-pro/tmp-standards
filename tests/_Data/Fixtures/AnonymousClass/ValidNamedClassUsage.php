@@ -23,4 +23,19 @@ final class ValidNamedClassUsage
             }
         };
     }
+
+    /**
+     * TEST-004.5: a constant is not state — still trivial.
+     */
+    public function throwawayStubWithConstant(): object
+    {
+        return new class () {
+            public const LABEL = 'stub';
+
+            public function boot(): bool
+            {
+                return true;
+            }
+        };
+    }
 }

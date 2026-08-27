@@ -61,6 +61,10 @@ final class NoAnonymousClassRuleTest extends RuleTestCase
                     'Anonymous class with a constructor, state or logic is forbidden — create a named class in its own file.' . self::TIP,
                     43,
                 ],
+                [
+                    'Anonymous class with a constructor, state or logic is forbidden — create a named class in its own file.' . self::TIP,
+                    55,
+                ],
             ]
         );
     }

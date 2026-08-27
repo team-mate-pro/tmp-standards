@@ -49,4 +49,19 @@ final class InvalidAnonymousClassUsage
             }
         };
     }
+
+    public function hasTwoMethods(): object
+    {
+        return new class () {
+            public function first(): bool
+            {
+                return true;
+            }
+
+            public function second(): bool
+            {
+                return false;
+            }
+        };
+    }
 }
