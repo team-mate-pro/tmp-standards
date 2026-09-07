@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Standard **INF-008: Tag-Driven Release Pipeline** (`definitions/infrastructure/INF-008-tag-driven-release-pipeline.md` + `.prompt.txt`) — wariant **alternatywny** wobec INF-003, nie uzupełnienie: projekt stosuje jeden albo drugi. Oba opisują te same cztery stage'e, to samo wykonanie w Docker-in-Docker i te same skrypty deployu, a różnią się **jedną regułą** — w INF-003 wyzwalaczem deployu jest push na gałąź chronioną (merge *jest* wydaniem, INF-003.4), w INF-008 jest nim tag wydania, a push na gałąź domyślną nie tworzy pipeline'u w ogóle. Wszystkie pozostałe różnice są konsekwencją tej jednej zmiany. 7 podreguł (INF-008.1–INF-008.7): zamknięty `workflow` kończący się `when: never` i brak reguł `$CI_COMMIT_BRANCH` na buildzie/deployu; środowisko wybierane postacią taga (`vX.Y.Z` → production, `vX.Y.Z-rcN` → stage) zamiast nazwą gałęzi; brak ścieżki `HOTFIX:` — po uczynieniu wydania aktem jawnym obejście testów nie rozwiązuje już niczego; job `tag_on_default_branch` z `git merge-base --is-ancestor` i `GIT_DEPTH: 0`, bo uprawnienia GitLaba tego nie pilnują (protected branches chronią `refs/heads/*`, protected tags `refs/tags/*` — to rozłączne przestrzenie); protected tags na wzorcu `v*.*.*` jako warunek *działania* deployu, nie higiena (zmienne Protected trafiają wyłącznie do pipeline'ów na protected ref, więc bez ochrony `SSH_TARGET` jest puste); `XP_STAGE_ENABLED` domyślnie `"false"`; oraz pinowanie `ref:` szablonów do taga wersji zamiast do gałęzi. Sekcja *Violation* pokrywa m.in. zostawioną obok reguł tagowych regułę deploy-on-master (dwie niezależne ścieżki na produkcję) i równoczesne dołączenie `common.yml` oraz `xp/common.yml`, gdzie drugi `workflow:` przegrywa i po cichu przywraca deploy z mastera. Sprawdzane przez AI prompt + weryfikacja manualna ustawień GitLaba.
+
 ## [1.8.0] - 2026-08-27
 
 ### Added
