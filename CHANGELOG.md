@@ -131,7 +131,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standard UCB-002: use case musi mieć metodę __invoke()
 - Standard INF-001: Makefile do lokalnego developmentu
 
-[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.9.0...HEAD
+[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.10.0...HEAD
+[1.10.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.9.0...v1.10.0
 [1.9.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.8.0...v1.9.0
 [1.8.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.7.0...v1.8.0
 [1.7.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.6.0...v1.7.0
