@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-10-09
+
+### Changed
+- Pakiet instaluje się także w projektach na Symfony 8 (`symfony/*` dopuszcza `^8.0`)
+
 ## [1.9.0] - 2026-10-09
 
 ### Added
