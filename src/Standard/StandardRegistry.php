@@ -6,7 +6,7 @@ namespace TeamMatePro\TmpStandards\Standard;
 
 final class StandardRegistry
 {
-    private const PHPSTAN_IDS = ['UCB-001', 'UCB-002', 'UCB-005'];
+    private const PHPSTAN_IDS = ['UCB-001', 'UCB-002', 'UCB-005', 'UCB-008'];
 
     /** @var array<string, StandardDefinition> */
     private array $standards = [];

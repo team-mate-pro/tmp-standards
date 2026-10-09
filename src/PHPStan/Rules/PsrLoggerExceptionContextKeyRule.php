@@ -101,7 +101,7 @@ final class PsrLoggerExceptionContextKeyRule implements Rule
     }
 
     /**
-     * @param array<Arg|Node\VariadicPlaceholder> $args
+     * @param array<Node> $args
      */
     private function findContextArg(array $args, int $positionalIndex): ?Arg
     {

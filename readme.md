@@ -65,7 +65,8 @@ tmp-standards/
 │       ├── UCB-003-no-auth-in-use-case.md
 │       ├── UCB-004-controller-must-use-response-method.md
 │       ├── UCB-005-controller-action-method-suffix.md
-│       └── UCB-007-no-nested-use-case.md
+│       ├── UCB-007-no-nested-use-case.md
+│       └── UCB-008-use-case-must-return-result.md
 ├── src/                            # Source code
 │   ├── Command/                    # Symfony console commands
 │   │   ├── RunStandardCommand.php
@@ -146,6 +147,7 @@ Each standard definition should clearly specify:
 | [UCB-004](definitions/use-case-bundle/UCB-004-controller-must-use-response-method.md) | Controller Must Use $this->response() | MANUAL |
 | [UCB-005](definitions/use-case-bundle/UCB-005-controller-action-method-suffix.md) | Controller Action Methods Must Have "Action" Suffix | PHPSTAN |
 | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) | UseCase Must Not Depend on Another UseCase | PHPSTAN |
+| [UCB-008](definitions/use-case-bundle/UCB-008-use-case-must-return-result.md) | UseCase Must Return Result | PHPSTAN |
 
 ## Console Commands
 
@@ -289,6 +291,7 @@ includes:
 | `NoSuperglobalAccessRule` | `superglobal.directAccess`, `superglobal.envFunctionCall` | [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) |
 | `NoNestedUseCaseRule` | `useCase.nestedUseCase` | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) |
 | `NoAnonymousClassRule` | `class.anonymousImplementsInterface`, `class.anonymous` | [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) |
+| `UseCaseMustReturnResultRule` | `useCase.mustReturnResult` | [UCB-008](definitions/use-case-bundle/UCB-008-use-case-must-return-result.md) |
 
 ### Disabling Rules
 
