@@ -27,7 +27,11 @@ services:
       context: .
       dockerfile: docker/app/Dockerfile
       target: static_analysis
-    command: [ "phpcs" ]
+    # Cache phpcs i phpstan w wolumenach — na runnerze `qa` z trwałym dind (tmp-infra: gitlab_runner dind_cache)
+    # analiza liczy tylko zmienione pliki; --cache z linii poleceń wygrywa z <arg name="cache"> z phpcs.xml.
+    command: [ "phpcs", "--", "--cache=/phpcs-cache/cache" ]
+    volumes:
+      - phpcs_cache:/phpcs-cache
 
   tests_phpstan:
     build:
@@ -35,6 +39,8 @@ services:
       dockerfile: docker/app/Dockerfile
       target: static_analysis
     command: [ "phpstan" ]
+    volumes:
+      - phpstan_cache:/tmp/phpstan
 
   tests_unit:
     build:
@@ -42,3 +48,7 @@ services:
       dockerfile: docker/app/Dockerfile
       target: static_analysis
     command: [ "tests:unit" ]
+
+volumes:
+  phpcs_cache:
+  phpstan_cache:
