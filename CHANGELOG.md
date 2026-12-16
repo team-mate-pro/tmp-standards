@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-16
+
+### Added
+- Standard TEST-005: odpowiedzialność poziomów testów
+  - logika w Unit, przepływy ze zdarzeniami w Integration przez use case
+  - Application tylko kontrakt HTTP: 401, 403, IDOR, schema, kody odmów
+  - wspólne dane z nazwanych fixtures, z rollbackiem po teście
+  - deterministyczne dane i asercje, które mogą paść
+- Standard ARCH-003: semantyka HTTP w REST API
+  - metody, kody odpowiedzi, 406/415, jeden format błędów
+  - ścieżki w kebab-case, bez końcowego `/`, rozszerzeń i z maks. 2 parametrami
+  - filtrowanie, sortowanie i stronicowanie w query
+- Reguła PHPStan `RestApiRoutePathRule` dla tras `#[Route]`
+  - egzekwuje ARCH-003.6 i ARCH-002.1
+  - prefiks API konfigurowalny, domyślnie `/api`
+- ARCH-001 i ARCH-002 w tabeli standardów w readme
+
 ## [1.11.0] - 2026-12-16
 
 ### Added
@@ -146,7 +163,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standard UCB-002: use case musi mieć metodę __invoke()
 - Standard INF-001: Makefile do lokalnego developmentu
 
-[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.11.0...HEAD
+[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.12.0...HEAD
+[1.12.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.11.0...v1.12.0
 [1.11.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.10.0...v1.11.0
 [1.10.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.9.0...v1.10.0
 [1.9.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.8.0...v1.9.0

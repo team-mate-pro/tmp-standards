@@ -1,3 +1,14 @@
+parameters:
+    tmpStandards:
+        # ARCH-003: only routes under these prefixes are checked by RestApiRoutePathRule
+        restApiPathPrefixes:
+            - /api
+
+parametersSchema:
+    tmpStandards: structure([
+        restApiPathPrefixes: listOf(string())
+    ])
+
 services:
     -
         class: TeamMatePro\TmpStandards\PHPStan\Rules\UseCaseMustHaveInvokeMethodRule
@@ -36,5 +47,12 @@ services:
 
     -
         class: TeamMatePro\TmpStandards\PHPStan\Rules\UseCaseMustReturnResultRule
+        tags:
+            - phpstan.rules.rule
+
+    -
+        class: TeamMatePro\TmpStandards\PHPStan\Rules\RestApiRoutePathRule
+        arguments:
+            apiPathPrefixes: %tmpStandards.restApiPathPrefixes%
         tags:
             - phpstan.rules.rule

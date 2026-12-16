@@ -18,6 +18,7 @@ toc-depth: 3
 
 | Method | Command |
 |--------|---------|
+| **PHPSTAN** | `composer phpstan` — `RestApiRoutePathRule` (`restApi.formatInPath`) flags format tokens (`pdf`, `csv`, `xlsx`, …) in literal `#[Route]` paths; see [ARCH-003](./ARCH-003-rest-api-http-semantics.md) |
 | **AI** | `claude -p "$(cat definitions/architecture/ARCH-002-no-content-format-in-route-path.prompt.txt)" --cwd .` |
 
 ## Definition

@@ -125,6 +125,9 @@ Each standard definition should clearly specify:
 
 | Code | Title | Check Method |
 |------|-------|--------------|
+| [ARCH-001](definitions/architecture/ARCH-001-rest-api-route-naming.md) | REST API Route Naming Convention | AI |
+| [ARCH-002](definitions/architecture/ARCH-002-no-content-format-in-route-path.md) | No Content Format in Route Paths | PHPSTAN + AI |
+| [ARCH-003](definitions/architecture/ARCH-003-rest-api-http-semantics.md) | REST API HTTP Semantics | PHPSTAN + AI |
 | [CC-001](definitions/clean-code/CC-001-no-persist-in-creational-patterns.md) | No Persistence in Creational Patterns | AI |
 | [CC-002](definitions/clean-code/CC-002-fail-fast.md) | Fail Fast | AI |
 | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) | PSR-3 Exception Logging Context | PHPSTAN + AI |
@@ -142,6 +145,7 @@ Each standard definition should clearly specify:
 | [SOLID-004](definitions/design-patterns/solid/SOLID-004-interface-segregation-principle.md) | Interface Segregation Principle (ISP) | AI |
 | [SOLID-005](definitions/design-patterns/solid/SOLID-005-dependency-inversion-principle.md) | Dependency Inversion Principle (DIP) | AI |
 | [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) | No Anonymous Classes | AI |
+| [TEST-005](definitions/tests/TEST-005-test-level-responsibilities.md) | Test Level Responsibilities and Shared Test Data | AI |
 | [UCB-001](definitions/use-case-bundle/UCB-001-use-case-abstract-dto.md) | UseCase Parameters Must Be Interfaces | PHPSTAN |
 | [UCB-002](definitions/use-case-bundle/UCB-002-use-case-invoke-method.md) | UseCase Must Have Invoke Method | PHPSTAN |
 | [UCB-003](definitions/use-case-bundle/UCB-003-no-auth-in-use-case.md) | No Authorization in UseCase Layer | AI |
@@ -293,6 +297,7 @@ includes:
 | `NoNestedUseCaseRule` | `useCase.nestedUseCase` | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) |
 | `NoAnonymousClassRule` | `class.anonymousImplementsInterface`, `class.anonymous` | [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) |
 | `UseCaseMustReturnResultRule` | `useCase.mustReturnResult` | [UCB-008](definitions/use-case-bundle/UCB-008-use-case-must-return-result.md) |
+| `RestApiRoutePathRule` | `restApi.pathSegmentCase`, `restApi.trailingSlash`, `restApi.fileExtension`, `restApi.nestingDepth`, `restApi.formatInPath` | [ARCH-003](definitions/architecture/ARCH-003-rest-api-http-semantics.md), [ARCH-002](definitions/architecture/ARCH-002-no-content-format-in-route-path.md) |
 
 ### Disabling Rules
 
