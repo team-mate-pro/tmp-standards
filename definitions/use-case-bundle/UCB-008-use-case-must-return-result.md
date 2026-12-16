@@ -136,6 +136,14 @@ public function __invoke(ArchiveShopDtoInterface $dto): Result
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-008.1 | TMP decision | one return contract for every caller; `Result` from `team-mate-pro/contracts` |
+| UCB-008.2 | TMP decision | outcome and payload travel together; result objects have precedent (S. Wlaschin, "Railway Oriented Programming"); note: many PHP codebases return the payload and signal failure with exceptions |
+| UCB-008.3 | TMP decision | "not found" is a `ResultType`, not `null`; no void, nullable or union return types |
+
 ## Rationale
 
 1. **One contract for every caller.** `AbstractRestApiController::response()` (UCB-004) maps `ResultType` to an

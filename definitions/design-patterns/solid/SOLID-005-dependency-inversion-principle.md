@@ -132,6 +132,13 @@ final readonly class FakturowniaService implements FakturowniaServiceInterface
 - `InvoiceValidationService` is a concrete class — should be an interface
 - Infrastructure configuration values (`apiToken`, `baseUrl`, department IDs) are mixed with business dependencies. These should be encapsulated in a configuration value object or the low-level HTTP client abstraction.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| SOLID-005 | Industry convention | Robert C. Martin, Agile Software Development (2002); Clean Architecture (2017) |
+| SOLID-005 (interfaces for every injected service, no `EntityManager`, config in a value object) | TMP decision | constructor dependencies are typed against interfaces so infrastructure can be swapped and mocked — note: Martin accepts depending on stable concrete classes (e.g. `String`) |
+
 ## Rationale
 
 1. **Decoupling**: High-level policy is isolated from low-level implementation details.

@@ -266,6 +266,18 @@ try {
 
 Unexpected throwables belong at `error` or `critical` so alerting rules fire.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| CC-003.1 | Industry standard | PSR-3 §1.3 "Context": an exception passed in context MUST be under the `exception` key |
+| CC-003.2 | TMP decision | keeps the message about the operation and the trace in context, so Sentry grouping stays stable; PSR-3 itself does not forbid exception text in the message |
+| CC-003.3 | TMP decision | pass the throwable object so the logger extracts the full chain; PSR-3 §1.3 requires the key but does not forbid extra flattened keys |
+| CC-003.4 | TMP decision | levels come from PSR-3 / RFC 5424; mapping unexpected throwables to `error`/`critical` is ours (PSR-3 `LoggerInterface::critical()` docblock cites "unexpected exception" as an example) |
+| CC-003.5 | Industry convention | Joshua Bloch, Effective Java ("Don't ignore exceptions"); complements CC-002 |
+| CC-003.5 (boundary list) | TMP decision | the list of places where log-and-continue is allowed (consumers, cron, best-effort side effects, kernel listeners, `finally`) is ours |
+| CC-003.6 | TMP decision | log once at the boundary to avoid duplicate Sentry events; no single canonical source |
+
 ## Rationale
 
 1. **Tooling contract.** PSR-3 is the contract every serious PHP logger, Sentry integration, and APM implements. The `exception` key is the only place they look for a throwable. Use any other key and the downstream pipeline degrades to plain text.

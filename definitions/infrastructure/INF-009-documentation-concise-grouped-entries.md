@@ -149,6 +149,16 @@ A small, self-explanatory change stays a single bullet with no sub-bullets (`Eks
 - **INF-009.4:** At most 5 sub-bullets and one nesting level per entry; no multi-sentence paragraphs
 - **INF-009.5:** Extra detail goes to `docs/changelog-details/{slug}.md` (kebab-case, no date/version), linked from the top-level bullet
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-009.1 | TMP decision | grouping per feature/epic is ours; Keep a Changelog 1.1.0 groups only by type of change |
+| INF-009.2 | Industry convention | Keep a Changelog 1.1.0 ("changelogs are for humans", curated, not a commit dump); the short-label form is a TMP decision |
+| INF-009.3 | TMP decision | keyword-style sub-bullets |
+| INF-009.4 | TMP decision | the limit of 5 sub-bullets and the ~60/80 character guidance are ours |
+| INF-009.5 | TMP decision | `docs/changelog-details/{slug}.md` location and naming |
+
 ## Rationale
 
 1. **Skimmability**: The changelog is read top-down in a few seconds. Labels and keywords make that possible; sentences don't.

@@ -373,6 +373,16 @@ final class OrderServiceTest extends TestCase
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| TEST-002.1 (name reads as a sentence) | Industry convention | test method names should be sentences (Dan North, "Introducing BDD", 2006); PHPUnit `--testdox` output |
+| TEST-002.1 (camelCase, no underscores, no given/when/then in the name) | TMP decision | clean testdox output; note: Roy Osherove's `Method_Scenario_Expected` naming uses underscores |
+| TEST-002.2 | Industry convention | Given-When-Then (Dan North, Chris Matts), same role as Arrange-Act-Assert |
+| TEST-002.3 | TMP decision | section headers act as a table of contents inside a test class |
+| TEST-002.4 | Industry convention | test observable behavior, not implementation details (V. Khorikov, Unit Testing Principles); note: the London/mockist school of TDD verifies interactions with collaborators |
+
 ## Rationale
 
 1. **Readability**: Given-When-Then method names serve as living documentation — any developer can understand the scenario without reading the test body.

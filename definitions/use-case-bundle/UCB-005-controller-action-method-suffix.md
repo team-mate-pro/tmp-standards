@@ -141,6 +141,12 @@ Rename public methods to include the `Action` suffix:
 
 Remember to update any route references if method names are used elsewhere.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-005 | TMP decision | HTTP handlers easy to tell apart and grep; note: Symfony 2 required the `Action` suffix, current Symfony docs name actions without it |
+
 ## Rationale
 
 1. **Convention over Configuration**: Consistent naming reduces cognitive load

@@ -405,6 +405,30 @@ Czasem nie wysyłają się SMS-y.     ❌
 - **INF-006.12:** `Uwagi techniczne / Technical notes` is optional and contains only constraints, known gotchas, and pointers — **never** a solution recipe
 - **INF-006.13:** Description language is Polish (preferred) or English, used consistently across the whole ticket
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-006.1 | TMP decision | `[area][sub-area] - Short description` title format is a team convention |
+| INF-006.2 | TMP decision | Type, Project, Priority, Labels are the Jira fields TMP fills in |
+| INF-006.3 | TMP decision | ticket must be understandable without external context |
+| INF-006.4 (As a / I want / So that) | Industry convention | user story format from Connextra, popularised by Mike Cohn (User Stories Applied) |
+| INF-006.4 (role never developer/tester/system) | TMP decision | keeps stories tied to end-user value |
+| INF-006.5 | TMP decision | `Cel / Goal` section describing the observable result |
+| INF-006.6 (repro steps, expected, actual, environment) | Industry convention | standard bug report structure, e.g. Mozilla bug writing guidelines |
+| INF-006.6 (Polish section names) | TMP decision | tickets are written in Polish |
+| INF-006.7 (timeboxed spike with deliverable) | Industry convention | spike as timeboxed investigation, from Extreme Programming |
+| INF-006.7 (section names) | TMP decision | `Pytanie`, `Timebox`, `Oczekiwany rezultat` are team names |
+| INF-006.8 (observable, testable AC) | Industry convention | INVEST, "Testable" (Bill Wake) |
+| INF-006.8 (checkbox format, 3–7 items) | TMP decision | readability and a hint to split large tickets |
+| INF-006.9 | Industry convention | INVEST, "Negotiable" (Bill Wake): stories leave room for the how; banning all code names is TMP's tightening |
+| INF-006.10 (Definition of Ready) | Industry convention | widely used agile practice; note: not part of the Scrum Guide |
+| INF-006.10 (per-ticket section, default items) | TMP decision | TMP's default checklist |
+| INF-006.11 (Definition of Done) | Industry convention | Scrum Guide 2020 (Definition of Done); note: the Guide defines it for the Increment, not per ticket |
+| INF-006.11 (default items, no repeat of CI/merge) | TMP decision | changelog, stage verification and acceptance are TMP's exit gate |
+| INF-006.12 | TMP decision | technical notes hold constraints and pointers only, so the ticket does not prescribe a solution |
+| INF-006.13 | TMP decision | Polish preferred for TMP clients and team |
+
 ## Rationale
 
 1. **Readability for non-technical stakeholders.** A jargon-free User Story lets the PO, client, and tester understand the scope without asking a developer.

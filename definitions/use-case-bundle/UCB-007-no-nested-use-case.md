@@ -182,6 +182,15 @@ final readonly class NotifyAuthorOnArticlePublished
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-007.1 | TMP decision | one UseCase = one business intention; no single canonical source; note: UML use-case modeling allows «include» between use cases |
+| UCB-007.2 | TMP decision | same as UCB-007.1, whatever the wiring |
+| UCB-007.3 | TMP decision | same as UCB-007.1; `new` also hides the dependency from the container |
+| UCB-007.4 | TMP decision | caller orchestrates, shared logic goes to a service or an event listener; no single canonical source |
+
 ## Rationale
 
 1. **One UseCase = one business intention.** A UseCase calling another one means the class no longer answers

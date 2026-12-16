@@ -98,6 +98,15 @@ final class Feature
 $order = $this->repository->find($_GET['orderId']); // ❌ CC-004.4
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| CC-004.1 | Industry convention | Symfony docs: request data via the `Request` object, configuration via `%env()%` parameters; the forbidden list and the exempt bootstrap files are a TMP decision |
+| CC-004.2 | TMP decision | env vars are read once by the framework; `putenv()` mutates process-wide state that leaks between requests in long-running workers |
+| CC-004.3 | Industry convention | Martin Fowler, "Inversion of Control Containers and the Dependency Injection pattern" (2004, constructor injection); Symfony docs on env var processors and `#[Autowire]` |
+| CC-004.4 | Industry convention | Symfony docs "The Request object"; the ban on entities reading the request is a TMP decision |
+
 ## Rationale
 
 1. **Hidden dependencies.** A constructor signature is the contract of a class. `$_ENV['X']` deep inside a method is a dependency nobody can see from the outside, so nothing warns you when the variable is missing until production throws an undefined-key error.

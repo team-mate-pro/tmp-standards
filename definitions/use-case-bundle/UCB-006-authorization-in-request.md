@@ -220,6 +220,13 @@ Together they establish the authorization boundary:
 5. **Framework Integration**: `AbstractValidatedRequest` calls `securityCheck()` automatically
 6. **Clean Controllers**: Controllers focus on orchestration, not security
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-006 (authorize before business logic runs) | Industry convention | authorization at the entry point (see UCB-003); permissions via `isGranted()` and voters (Symfony Security docs) |
+| UCB-006 (`securityCheck()` in the Request class, no checks in the controller) | TMP decision | called automatically by `AbstractValidatedRequest`, one predictable place; note: Symfony docs authorize in the controller via `denyAccessUnlessGranted()` / `#[IsGranted]` |
+
 ## Rationale
 
 1. **Separation of Concerns**: Controller orchestrates, Request validates and authorizes

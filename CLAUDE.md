@@ -64,6 +64,33 @@ RuleErrorBuilder::message('...')
 
 This ensures developers can immediately understand and read the full rule when PHPStan reports an error.
 
+## Rule Origin (Source Section)
+
+Every definition **must** say where each rule comes from, so readers can tell "an RFC says so" from "we chose this". Add a `## Source` section right before `## Rationale` (or before `## Related Standards` when there is no Rationale):
+
+```markdown
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| ARCH-003.2 | Industry standard | RFC 9110 (safe and idempotent methods) |
+| ARCH-003.6 (kebab-case) | Industry convention | Zalando RESTful API Guidelines — note: Google AIP-122 uses lowerCamelCase |
+| ARCH-003.6 (max two path parameters) | TMP decision | the limit of 2 is ours; Zalando suggests at most 3 levels |
+```
+
+Use exactly one of three origins per row:
+
+| Origin | Meaning | Deviation |
+|--------|---------|-----------|
+| **Industry standard** | normative specification: RFC, PSR, W3C, SemVer, Keep a Changelog, OWASP | a bug |
+| **Industry convention** | widely used, published guidance or literature: API guidelines (Zalando, Microsoft, Google), Fowler, R. C. Martin, Meszaros, official framework docs | allowed with a reason |
+| **TMP decision** | our own choice, including specific numbers, limits, names, paths and tools | open to change when the reasons change |
+
+- One row per sub-rule identifier. When a rule mixes a known principle with a TMP-specific detail (a limit, a name, a path), split it into two rows.
+- Never invent references. Name the source; give section numbers only when sure. When unsure, it is a TMP decision.
+- When notable sources disagree, add `note: …` in the Reference cell.
+- Don't present a TMP decision as a universal rule anywhere else in the definition either.
+
 ## Prompt-Based Verification
 
 Definitions that require AI-based verification must include a `.prompt.txt` file alongside the definition. The Check Method section must use the full `claude` CLI command:
@@ -90,9 +117,10 @@ This project follows [INF-005](definitions/infrastructure/INF-005-changelog-keep
 
 1. Create `definitions/{category}/{PREFIX}-{NUMBER}-{slug}.md` (in English)
 2. Add sub-rule identifiers (`{PREFIX}-{NUMBER}.{SUB}`) for multiple enforceable rules
-3. Create the check method file:
+3. Add the `## Source` section: origin of every rule (Industry standard / Industry convention / TMP decision)
+4. Create the check method file:
    - PHPStan rule -> `src/PHPStan/Rules/` + test in `tests/PHPStan/Rules/` + `->tip()` link
    - AI prompt -> `{PREFIX}-{NUMBER}-{slug}.prompt.txt` (with matching identifiers)
    - Script -> `{PREFIX}-{NUMBER}-{slug}.sh`
-4. Add the standard to the "Available Standards" table in `readme.md`
-5. Add a changelog entry in `CHANGELOG.md` under `[Unreleased]`
+5. Add the standard to the "Available Standards" table in `readme.md`
+6. Add a changelog entry in `CHANGELOG.md` under `[Unreleased]`

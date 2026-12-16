@@ -279,6 +279,16 @@ The bundle includes `tools/run-if-modified.sh` script that:
 | `0` | Project conforms to TEST-001 |
 | `1` | Validation failed |
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| TEST-001.1 | Industry convention | test suites declared in `phpunit.xml` `<testsuites>` (PHPUnit official docs, XML configuration file) |
+| TEST-001.1 (suite names `unit`/`integration`/`application`/`acceptance`) | TMP decision | same suite names in every project |
+| TEST-001.2 | TMP decision | same composer script names (`tests`, `tests:unit`, ...) in every project, locally and in CI |
+| TEST-001.3 | TMP decision | `team-mate-pro/tests-bundle` skips migrations and fixtures when nothing changed |
+| TEST-001.4 | TMP decision | `make help` lists the test commands; short aliases save typing |
+
 ## Rationale
 
 1. **Consistency**: Every project uses the same test commands.

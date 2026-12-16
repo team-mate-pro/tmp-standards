@@ -192,6 +192,13 @@ final readonly class BanUserUseCase
 - Catch and translate framework exceptions
 - Log user activity (cross-cutting concern)
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-003 | Industry convention | authorization at the application boundary, use case stays framework-agnostic (Clean Architecture, R. C. Martin); note: some teams check resource-level permissions inside the application service |
+| UCB-003 (user identity passed via the DTO interface) | TMP decision | explicit data flow, no security dependency in the use case |
+
 ## Rationale
 
 1. **Separation of Concerns**: UseCase represents business intent. Controller handles HTTP and authorization. Mixing these concerns creates tightly coupled, hard-to-maintain code.

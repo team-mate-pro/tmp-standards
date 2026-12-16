@@ -201,6 +201,12 @@ final class FakturowniaWebhookService
 
 Each should be a separate service: `WebhookEventRouter`, `PaymentStatusService`, `OrderCompletionService`.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| SOLID-001 | Industry convention | Robert C. Martin, Agile Software Development (2002): "one reason to change"; Clean Architecture (2017) restates it as responsibility to one actor |
+
 ## Rationale
 
 1. **Maintainability**: Changes to one concern don't risk breaking unrelated behavior in the same class.

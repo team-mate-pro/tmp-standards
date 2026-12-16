@@ -1,5 +1,5 @@
 ---
-title: "INF-003: Docker System Prune Non-Interactive Mode"
+title: "INF-010: Docker System Prune Non-Interactive Mode"
 subtitle: "Infrastructure standard"
 author: "TMP Standards"
 version: "v1.0"
@@ -10,15 +10,15 @@ toc: true
 toc-depth: 3
 ---
 
-# INF-003: Docker System Prune Non-Interactive Mode
+# INF-010: Docker System Prune Non-Interactive Mode
 
-**Documentation:** https://github.com/team-mate-pro/tmp-standards/blob/main/definitions/infrastructure/INF-003-docker-system-prune-force.md
+**Documentation:** https://github.com/team-mate-pro/tmp-standards/blob/main/definitions/infrastructure/INF-010-docker-system-prune-force.md
 
 ## Check Method
 
 | Method | Command |
 |--------|---------|
-| **AI** | `claude -p "$(cat vendor/team-mate-pro/tmp-standards/definitions/infrastructure/INF-003-docker-system-prune-force.prompt.txt)" --cwd .` |
+| **AI** | `claude -p "$(cat vendor/team-mate-pro/tmp-standards/definitions/infrastructure/INF-010-docker-system-prune-force.prompt.txt)" --cwd .` |
 
 ## Definition
 
@@ -133,6 +133,13 @@ Interactive `-f` flag is **not required** when:
 - Running commands manually in a terminal
 - Documentation examples showing the interactive prompt behavior
 - Test scripts that explicitly test confirmation behavior
+
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-010 (prune -f: `docker system prune`) | TMP decision | Docker CLI reference documents `-f`/`--force` as "do not prompt for confirmation"; requiring it in automation keeps deploys from hanging |
+| INF-010 (prune -f: other prune commands) | TMP decision | same reasoning applied to `container`, `image`, `volume`, `network`, `builder` prune |
 
 ## Rationale
 

@@ -231,6 +231,13 @@ src/components/chat/Message.vue
 ✖ 2 problems (2 errors, 0 warnings)
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| FE-001 (prefix for components) | Industry convention | Vue style guide, "Base component names" (prefix such as `Base`, `App` or `V`) |
+| FE-001 (`App` on every component in `components/`) | TMP decision | custom components stand out from library ones and avoid name clashes; note: the Vue style guide applies the prefix to base components only |
+
 ## Rationale
 
 1. **Instant Recognition**: Developers immediately know if a component is custom (`App*`) or from a library (`v-*`, `Nuxt*`).

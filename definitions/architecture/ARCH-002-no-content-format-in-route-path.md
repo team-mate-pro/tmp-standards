@@ -136,6 +136,14 @@ public function generateSettlementXlsxAction(): Response { }
 | `GET /api/settlements/{id}/generate-xlsx` | `GET /api/settlements/{id}` + `Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
 | Route name `api_order_generate_cmr_pdf` | Route name `api_order_create_cmr` |
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| ARCH-002.1 | TMP decision | keeps one URL per resource and leaves format to content negotiation (RFC 9110 §12) — note: HTTP does not forbid format-specific URIs, and RFC 9110 §12.2 reactive negotiation lets clients pick among per-representation URIs; the forbidden token list is ours |
+| ARCH-002.2 | Industry convention | resource vs. representation distinction in Fielding's REST dissertation (2000, ch. 5) |
+| ARCH-002.3 | Industry standard | RFC 9110 §12.5.1 `Accept` (proactive content negotiation); media types from the IANA registry |
+
 ## Rationale
 
 1. **RFC 7231 Compliance**: HTTP defines content negotiation via `Accept` header. URLs identify resources; headers negotiate representation.

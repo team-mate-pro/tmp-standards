@@ -194,6 +194,19 @@ Protected branches: (none)
 
 **Problem:** Anyone can push or force push to any branch.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-004 (fast-forward merge) | TMP decision | linear history for bisect and blame; note: GitLab's default merge method is merge commit |
+| INF-004 (pipelines must succeed) | Industry convention | GitLab docs, merge checks ("Pipelines must succeed"); do not merge red builds |
+| INF-004 (all threads resolved) | Industry convention | GitLab docs, merge checks ("All threads must be resolved") |
+| INF-004 (approval required, no author self-approval, reset on push) | Industry convention | GitLab docs, merge request approval settings; independent review before merge |
+| INF-004 (approval count of 1, committers blocked, CODEOWNERS required) | TMP decision | team-chosen thresholds; GitLab offers these as optional settings |
+| INF-004 (protected branches, no direct push, no force push) | Industry convention | GitLab docs, protected branches; enforce the MR workflow |
+| INF-004 (branch list, Maintainers-only push and merge) | TMP decision | `main`/`master`/`stage` and Maintainer role are team choices |
+| INF-004 (private visibility, forks disabled, auto-close issues) | TMP decision | internal projects only |
+
 ## Rationale
 
 1. **Linear History**: Fast-forward merge creates a clean, linear commit history without merge commit noise, making `git log`, `git bisect`, and `git blame` more effective.

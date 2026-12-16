@@ -373,6 +373,27 @@ Stary algorytm nie obsługiwał rabatów grupowych i promocji czasowych łączni
 - **INF-005.12:** "Released" means running on production. Stage, test, dev, QA, preview deployments do not promote entries out of `[Unreleased]`. The date in `## [X.Y.Z] - YYYY-MM-DD` is the production deploy date
 - **INF-005.13:** Every `## [X.Y.Z]` section must have a matching `vX.Y.Z` git tag on the commit that introduces the version bump; no `vX.Y.Z` tag may exist while the entries are still under `[Unreleased]`
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-005.1 | Industry standard | Keep a Changelog 1.1.0 (file named `CHANGELOG.md`); root placement is common practice |
+| INF-005.2 | Industry standard | Keep a Changelog 1.1.0 (header in its example; mention whether you follow SemVer) |
+| INF-005.3 | Industry standard | Keep a Changelog 1.1.0 (Unreleased section at the top) |
+| INF-005.4 | Industry standard | Keep a Changelog 1.1.0 (types of changes, English names) |
+| INF-005.4 (category order) | TMP decision | Keep a Changelog lists the types but does not mandate their order |
+| INF-005.5 (short, human-readable) | Industry standard | Keep a Changelog 1.1.0 (changelogs are for humans, not machines) |
+| INF-005.5 (Polish preferred) | TMP decision | TMP clients read Polish |
+| INF-005.6 | Industry standard | Keep a Changelog 1.1.0 (release date per version, ISO 8601 `YYYY-MM-DD`) |
+| INF-005.7 | Industry standard | Keep a Changelog 1.1.0 (latest version comes first) |
+| INF-005.8 | TMP decision | `docs/changelog-details/{slug}.md` keeps `CHANGELOG.md` short; undated names keep links stable |
+| INF-005.9 | TMP decision | Jira links connect entries with task context |
+| INF-005.10 | Industry standard | Keep a Changelog 1.1.0 (versions should be linkable); bottom placement follows its example file |
+| INF-005.11 | TMP decision | Problem → Rozwiązanie → Wdrożenie structure keeps extended descriptions business-focused |
+| INF-005.12 | TMP decision | "released" = on production; keeps the changelog truthful for clients |
+| INF-005.13 (git tag per release, `v` prefix) | Industry convention | tagging releases is common practice; SemVer 2.0.0 FAQ: `v` prefix is common but not part of the version |
+| INF-005.13 (one-to-one tag and section, no tag while Unreleased) | TMP decision | a checkout of `vX.Y.Z` always matches what ran on production |
+
 ## Rationale
 
 1. **Transparency**: A changelog allows anyone (developer, PM, client) to quickly check what changed in a given version.

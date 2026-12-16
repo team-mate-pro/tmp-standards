@@ -180,6 +180,15 @@ tests/_Data/TestDouble/TestHttpException.php
 
 **Do NOT** define multiple classes in a single test file.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| TEST-003 (use case type-hints an interface) | Industry convention | Dependency Inversion Principle (R. C. Martin) |
+| TEST-003 (`*DtoInterface` + concrete `*Dto` pair in `src/UseCase/{Name}/`) | TMP decision | tests build input with `new XDto(...)`; note: a PHPUnit stub of the interface is the common alternative |
+| TEST-003 (helpers in `tests/_Data/TestDouble/`) | TMP decision | one known place for test doubles |
+| TEST-003 (one class per file) | Industry standard | PSR-1: each class is in a file by itself |
+
 ## Rationale
 
 1. **Simplicity**: Tests use `new CancelServiceDto(123, 1)` instead of anonymous classes

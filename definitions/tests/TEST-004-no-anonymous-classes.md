@@ -221,6 +221,16 @@ buried in the middle of a test. Violates TEST-004.2.
 
 **Correct:** `FrozenClock` implementing the project's clock interface.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| TEST-004.1 | TMP decision | reuse and readable stack traces; note: symplify `NoTestMocksRule` recommends `new class implements SomeType {}` over mocks |
+| TEST-004.2 | TMP decision | an object with state deserves a name that can be reused and type-hinted |
+| TEST-004.3 | TMP decision | shared directory for reuse; stub/fake/spy vocabulary comes from G. Meszaros, xUnit Test Patterns |
+| TEST-004.4 | Industry standard | PSR-1: each class is in a file by itself |
+| TEST-004.5 | TMP decision | narrow escape hatch for throwaway framework subclasses |
+
 ## Rationale
 
 1. **Reuse** — a named class is used by the second test; an anonymous one is retyped.

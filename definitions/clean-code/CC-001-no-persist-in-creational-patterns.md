@@ -157,6 +157,13 @@ final class MatchBuilder
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| CC-001 | Industry convention | Eric Evans, Domain-Driven Design (2003): Factories create objects, Repositories persist and retrieve them; SRP (Robert C. Martin) |
+| CC-001 (scope and fixture exception) | TMP decision | the `*Factory`/`*Builder` scope, the list of allowed persistence layers and the fixtures/seeders exception are ours, so the UseCase controls transactions |
+
 ## Rationale
 
 1. **Single Responsibility**: Factories/Builders have one job - creating objects. Adding persistence violates SRP.

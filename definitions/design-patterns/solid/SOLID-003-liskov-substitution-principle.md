@@ -134,6 +134,12 @@ class CachedRepository extends AbstractRepository
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| SOLID-003 | Industry convention | Barbara Liskov, "Data Abstraction and Hierarchy" (1987); Liskov & Wing, "A Behavioral Notion of Subtyping" (1994); Robert C. Martin, Agile Software Development (2002); contracts per Meyer's Design by Contract |
+
 ## Rationale
 
 1. **Predictability**: Client code should work with any implementation of an interface without surprises.

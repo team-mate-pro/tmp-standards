@@ -84,8 +84,10 @@ Dla każdej uwagi użyj formatu:
 
 Opis co jest nie tak i dlaczego, z odniesieniem do standardu. 1-2 zdania.
 
-**Standard:** [KOD-NNN](link do dokumentacji)
+**Standard:** [KOD-NNN](link do dokumentacji) · **Pochodzenie:** standard branżowy / konwencja branżowa / decyzja TMP
 ```
+
+Pochodzenie reguły bierzesz z sekcji `## Source` w definicji standardu. Napisz je przy każdej uwadze, żeby autor wiedział, czy łamie RFC/PSR, czy naszą wewnętrzną decyzję, którą można przedyskutować.
 
 Na końcu dodaj krótkie podsumowanie (1 zdanie).
 

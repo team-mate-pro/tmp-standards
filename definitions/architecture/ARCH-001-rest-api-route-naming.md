@@ -254,6 +254,16 @@ public function checkAvailabilityAction(): JsonResponse { }
 | `POST /api/settlements/{id}/pay` | `PATCH /api/settlements/{id}` with `{"status": "paid"}` |
 | `GET /api/facilities/check-availability` | `GET /api/facilities/{id}/availabilities` |
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| ARCH-001.1 | Industry convention | Zalando RESTful API Guidelines (pluralize resource names); Microsoft REST API Guidelines — note: REST (Fielding, 2000) and RFC 3986 do not prescribe URI naming |
+| ARCH-001.2 | Industry convention | Zalando RESTful API Guidelines (keep URLs verb-free) — note: Google AIP-136 allows verbs as custom methods (`:cancel`) |
+| ARCH-001.2 (method semantics) | Industry standard | RFC 9110 §9.3 method definitions (GET, POST, PUT, DELETE); RFC 5789 (PATCH); the collection/item route layout in the table is convention |
+| ARCH-001.3 | TMP decision | state transitions go through PATCH or a state sub-resource so URLs stay noun-only — note: Google AIP-136 custom methods are the common alternative |
+| ARCH-001.4 | Industry convention | widely used nested-collection URI design; no single canonical source |
+
 ## Rationale
 
 1. **Consistency**: Uniform API surface makes the API predictable and easier to learn.

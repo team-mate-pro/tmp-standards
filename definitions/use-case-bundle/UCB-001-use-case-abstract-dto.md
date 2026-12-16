@@ -101,6 +101,13 @@ Modules/{Module}/UseCase/{UseCaseName}/
 └── {UseCaseName}Request.php           # Concrete implementation (HTTP request)
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-001 (depend on an abstraction) | Industry convention | Dependency Inversion Principle (R. C. Martin) |
+| UCB-001 (interfaces for input data, `*DtoInterface` naming, Request implements it) | TMP decision | HTTP, CLI and tests feed the same use case; note: Clean Architecture passes plain data structures across boundaries and many CQRS setups use concrete readonly DTOs |
+
 ## Rationale
 
 1. **Loose Coupling**: UseCase depends on abstraction, not implementation. Controllers, CLI commands, and tests can provide different implementations of the same interface.

@@ -132,6 +132,13 @@ class OfferFileImporterSk implements FileImporterInterface
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| SOLID-004 | Industry convention | Robert C. Martin, Agile Software Development (2002); Clean Architecture (2017) |
+| SOLID-004 (separate stats read models from CRUD repositories) | TMP decision | stats queries live in dedicated query classes, in line with CQRS (Greg Young); the split for repositories is ours |
+
 ## Rationale
 
 1. **Minimal Dependencies**: Classes only depend on the methods they actually use, reducing coupling.

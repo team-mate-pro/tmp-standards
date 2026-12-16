@@ -327,6 +327,19 @@ interface RoleRepositoryInterface
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| DP-001.1 | Industry convention | Eric Evans, Domain-Driven Design (2003): Repository and ubiquitous language; Martin Fowler, Patterns of Enterprise Application Architecture (2002): Repository |
+| DP-001.2 | Industry convention | Evans (Repository as a collection-like domain abstraction); DIP (Robert C. Martin); the explicit ban list, incl. Doctrine `Collection`, is a TMP decision |
+| DP-001.3 | Industry convention | Alistair Cockburn, Hexagonal Architecture / Ports and Adapters (2005); Fowler, PoEAA: Repository |
+| DP-001.4 | TMP decision | every persistence access goes through the module's Repository interface, applying DIP — note: Symfony and Doctrine docs routinely inject `EntityManagerInterface` into services and controllers |
+| DP-001.5 | TMP decision | one module owns its tables and joins; related to DDD bounded contexts but the per-module rule is ours |
+| DP-001.6 | Industry convention | GoF, Design Patterns (1994): Decorator; `#[AsDecorator]` is Symfony's mechanism for it |
+| DP-001.7 | TMP decision | naming and placement (`Repository/`, `*Reader`, `*ViewQuery`) are ours, so query-heavy classes are visible as repositories |
+| DP-001.8 | Industry convention | Evans, DDD: repositories return domain objects (aggregates); the allowed return shapes (`PaginatedCollection<T>`, `iterable<T>`, `array`) are a TMP decision |
+
 ## Rationale
 
 1. **Stable domain, swappable infrastructure.** When the persistence technology changes (Doctrine → API Platform read model, MySQL → Postgres, ORM → DBAL projection), only the concrete repository moves. The interface, the UseCases that depend on it, and the tests stay untouched.

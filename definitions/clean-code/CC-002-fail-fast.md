@@ -10,7 +10,7 @@
 
 ## Definition
 
-Methods and functions must validate preconditions at the very beginning and fail immediately when invariants are violated. Invalid state must never propagate deeper into the call stack. This principle, described by Martin Fowler, means: **detect problems as early as possible and stop execution immediately** rather than continuing with invalid data and failing in obscure ways later.
+Methods and functions must validate preconditions at the very beginning and fail immediately when invariants are violated. Invalid state must never propagate deeper into the call stack. This principle, described by Jim Shore in "Fail Fast" (IEEE Software, 2004, published in Martin Fowler's Design column), means: **detect problems as early as possible and stop execution immediately** rather than continuing with invalid data and failing in obscure ways later.
 
 ## Applies To
 
@@ -387,6 +387,16 @@ public function __invoke(TransferFundsDtoInterface $dto): Result
 }
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| CC-002.1 | Industry convention | Jim Shore, "Fail Fast" (IEEE Software, 2004, hosted on martinfowler.com); Martin Fowler, Refactoring: Replace Nested Conditional with Guard Clauses |
+| CC-002.2 | Industry convention | Jim Shore, "Fail Fast"; Hunt & Thomas, The Pragmatic Programmer ("Crash Early") — note: the Null Object / Special Case pattern returns defaults on purpose; "explicit error result" means TMP's `Result` object |
+| CC-002.3 | TMP decision | validation sits at the UseCase/Controller/Request entry point so inner layers get clean data — note: DDD (Evans) still expects entities to guard their own invariants, as the Invoice example does |
+| CC-002.4 | Industry convention | Robert C. Martin, Clean Code (2008), ch. 7 "Error Handling" (provide context with exceptions) |
+| CC-002.5 | Industry convention | Martin Fowler, Refactoring: Replace Nested Conditional with Guard Clauses |
+
 ## Rationale
 
 1. **Debuggability**: When a method fails at the entry point with a clear message, developers immediately know what went wrong. Failures deep inside nested logic require tracing through multiple layers.
@@ -403,7 +413,7 @@ public function __invoke(TransferFundsDtoInterface $dto): Result
 
 ## Reference
 
-- Martin Fowler: [Fail Fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)
+- Jim Shore: [Fail Fast](https://www.martinfowler.com/ieeeSoftware/failFast.pdf)
 - Martin Fowler: [Replace Nested Conditional with Guard Clauses](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html)
 
 <!-- bump: 2026-05-04T20:56:07Z -->

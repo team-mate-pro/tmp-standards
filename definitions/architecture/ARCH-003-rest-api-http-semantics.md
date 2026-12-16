@@ -177,6 +177,24 @@ return new JsonResponse(['message' => 'Nieprawidłowa data'], 400);            /
 - **ARCH-003.6:** Lowercase kebab-case, no trailing slash, no file extensions, identifiers in the path, at most two path parameters (PHPStan)
 - **ARCH-003.7:** Filtering, sorting and pagination via query parameters
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| ARCH-003.1 | TMP decision | scope and exemption list, so third-party-shaped endpoints are not reported |
+| ARCH-003.2 | Industry standard | RFC 9110 (safe and idempotent methods); RFC 5789 (PATCH) |
+| ARCH-003.3 (201, 202, 204, 401, 403, 405, 409) | Industry standard | RFC 9110 status code definitions |
+| ARCH-003.3 (422 for validation) | Industry convention | 422 is defined in RFC 9110 and is Symfony's default for `MapRequestPayload` — note: Google AIP-193 and Microsoft REST API Guidelines use 400 |
+| ARCH-003.3 (404 for IDOR) | Industry convention | hiding existence of foreign resources (OWASP guidance, GitHub API practice); "one choice per project" is a TMP decision |
+| ARCH-003.3 (no error with 200) | Industry convention | Zalando RESTful API Guidelines, Microsoft REST API Guidelines |
+| ARCH-003.4 | Industry standard | RFC 9110 (406, 415, content negotiation) — note: RFC 9110 lets a server ignore `Accept` and send a default; requiring 406 is stricter, a TMP decision |
+| ARCH-003.5 (one error shape) | Industry convention | Zalando, Microsoft and Google API guidelines all define one error model |
+| ARCH-003.5 (problem+json) | Industry standard | RFC 9457 — note: optional; Google AIP-193 uses its own error model |
+| ARCH-003.6 (kebab-case) | Industry convention | Zalando RESTful API Guidelines — note: Google AIP-122 uses lowerCamelCase collection IDs |
+| ARCH-003.6 (no trailing slash, no extensions, IDs in path) | Industry convention | common API guideline practice; RFC 3986 treats `/a` and `/a/` as different URIs |
+| ARCH-003.6 (max two path parameters) | TMP decision | Zalando suggests at most 3 sub-resource levels, Microsoft "collection/item/collection"; the limit of 2 is ours |
+| ARCH-003.7 | Industry convention | Zalando, Microsoft and Google API guidelines (filtering, sorting, pagination in query parameters) |
+
 ## Rationale
 
 1. **Predictability**: a client that knows one endpoint knows them all — same methods, same codes, same errors.

@@ -342,6 +342,19 @@ Common Aliases:
 | `0` | Makefile conforms to INF-001 |
 | `1` | Validation failed (missing required targets) |
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-001 (Makefile in repo root) | TMP decision | one entry point for local work in every project; no external source mandates a Makefile |
+| INF-001 (required targets) | TMP decision | names `start`, `stop`, `fast`, `check` chosen so developers can switch projects without relearning commands |
+| INF-001 (recommended targets) | TMP decision | `help`, `check_fast`, `fix`, `tests` are team naming choices |
+| INF-001 (mandatory variables) | TMP decision | `docker-compose`, `main-container-name`, `vendor-dir` are what the shared make fragments expect |
+| INF-001 (`-include` syntax) | TMP decision | relies on GNU Make's documented `-include`/`sinclude` behaviour; requiring it keeps `make start` working before deps are installed |
+| INF-001 (`###` help comments) | TMP decision | self-documenting help via awk is a common pattern, but there is no canonical source for the format |
+| INF-001 (aliases c, cf, f, t) | TMP decision | team shortcuts |
+| INF-001 (team-mate-pro/make package) | TMP decision | TMP's own shared package; reduces duplication across projects |
+
 ## Rationale
 
 1. **Consistency**: Developers can switch between projects without learning new commands.

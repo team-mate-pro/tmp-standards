@@ -146,11 +146,19 @@ RUN composer dump-env dev
 
 ## Prerequisites
 
-The `composer dump-env` command requires the Symfony DotEnv component:
+`composer dump-env` is a Composer command provided by **Symfony Flex** (`symfony/flex`), which every Symfony skeleton already has. Without Flex (e.g. `composer install --no-plugins`), use the console equivalent from the DotEnv component (Symfony 5.4+), which writes the same `.env.local.php`:
 
 ```bash
-composer require symfony/dotenv
+php bin/console dotenv:dump prod
 ```
+
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-002 (`composer dump-env prod` in prod builds) | Industry convention | Symfony docs, Configuration: "Configuring Environment Variables in Production"; note: 12-Factor keeps config out of the build, while this bakes `.env.prod` into the image |
+| INF-002 (`composer dump-env stage` in stage builds) | TMP decision | `stage` is TMP's environment name; Symfony docs describe the production case only |
+| INF-002 (not in dev/test stages) | Industry convention | Symfony docs present dump-env as a production optimisation; dev keeps `.env` files for flexibility |
 
 ## Rationale
 

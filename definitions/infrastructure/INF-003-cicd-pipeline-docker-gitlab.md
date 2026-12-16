@@ -2,8 +2,8 @@
 title: "INF-003: CI/CD Pipeline with Docker on GitLab"
 subtitle: "Infrastructure standard"
 author: "TMP Standards"
-version: "v1.0"
-date: 2026-05-04
+version: "v2.0"
+date: 2026-12-16
 template: sh
 cover: true
 toc: true
@@ -22,339 +22,169 @@ toc-depth: 3
 
 ## Definition
 
-GitLab CI/CD pipelines for PHP/Symfony projects **must** follow a consistent structure with Docker-based jobs. Pipelines run on:
-- **Merge Requests**: Static analysis runs automatically, functional tests are manual
-- **Protected branches** (`main`, `master`, `stage`): Full pipeline runs — static analysis, functional tests (automatic), build, and deploy
+GitLab CI/CD pipelines of TMP projects are built from the shared templates in `sh/tmp-infra` (`templates/common.yml` plus the stack templates: `docker-app-*/static-analysis.yml`, `test.yml`, `build.yml`, `deploy.yml`). Projects include the templates instead of copying jobs, so rules, prefixes and runners stay the same everywhere.
 
-Commits prefixed with `HOTFIX:` bypass all pipeline stages entirely, allowing emergency deployments without CI checks.
+In this model **a push to a protected branch deploys**: `main` / `master` → production, `stage` → stage. Checks run on Merge Requests and on pushes to protected branches. Commit-title prefixes (`HOTFIX:`, `RELEASE:`, `DEV:`, `DOCS:`) change what runs.
+
+Projects that deploy production from a release tag instead (blue/green) follow [INF-008](./INF-008-tag-driven-release-pipeline.md). INF-008 keeps every INF-003 rule for checks and stage and only replaces how production is deployed.
 
 ## Pipeline Stages
 
-Every project must define exactly four stages in this order:
+`templates/common.yml` defines the stages; projects must not redefine or reorder them. A stage with no jobs in a given project is simply empty.
 
 ```yaml
 stages:
+  - debug           # manual diagnostic jobs (templates/debug.yml)
+  - security        # scanners (templates/security.yml)
+  - security_gate
   - static_analysis
   - test
   - build
   - deploy
+  - post_deploy     # e.g. release_switch in INF-008
 ```
 
-| Stage | Runs on MR | Runs on push to protected branch |
-|-------|-----------|----------------------------------|
-| `static_analysis` | Yes (auto) | Yes (auto) |
-| `test` | Yes (manual) | Yes (auto, after static_analysis) |
-| `build` | No | Yes (after test passes) |
-| `deploy` | No | Yes (after build) |
-
-> **Note:** Functional tests (`test` stage) are **manual on MRs** but **automatic on protected branches** (after static analysis passes). On MRs, they require explicit trigger because they need external services (database, queues, etc.). On protected branches, they must pass to ensure code quality before deployment.
+| Stage | Merge Request | Push to `main` / `master` | Push to `stage` |
+|-------|---------------|---------------------------|-----------------|
+| `security`, `static_analysis`, `test` | Yes (auto) | Yes (auto) | Yes (auto) |
+| `build` | No | Production images | Stage images |
+| `deploy` | No | Production | Stage |
 
 ## Pipeline Rules
 
-### INF-003.1: HOTFIX bypass
+### INF-003.1: Use the Shared Templates, Pinned to a Version Tag
 
-Commits with message starting with `HOTFIX:` skip all pipeline stages:
+`.gitlab-ci.yml` includes the templates from `sh/tmp-infra` and sets only project variables and project-specific jobs. `ref:` is a version tag (`v1` moving major alias, or `v1.16.2` to freeze), not a branch: with `ref: main` one broken commit in the template repository breaks every pipeline at once.
 
 ```yaml
-workflow:
-  rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
-      when: never
-    - when: always
+include:
+  - project: 'sh/tmp-infra'
+    ref: v1
+    file:
+      - '/templates/common.yml'
+      - '/templates/security.yml'
+      - '/templates/debug.yml'
+      - '/templates/docker-app-php-proxy-nginx/static-analysis.yml'
+      - '/templates/docker-app-php-proxy-nginx/test.yml'
+      - '/templates/docker-app-php-proxy-nginx/build.yml'
+      - '/templates/docker-app-php-proxy-nginx/deploy.yml'
 ```
 
-### INF-003.2: Static analysis — MR and protected branches
+### INF-003.2: Checks Run on Merge Requests and Protected Branches
 
-Static analysis jobs run automatically on:
-- Open Merge Requests (`merge_request_event`)
-- Pushes to protected branches (`main`, `master`, `stage`)
+Security scanners, static analysis and tests run automatically:
+- on Merge Requests (`merge_request_event`),
+- on pushes to `main`, `master` and `stage`, except commits whose title starts with `Merge` (the MR already ran them).
 
-Checks are skipped for `HOTFIX:` and `RELEASE:` commits. Both carry work that was verified
-before the commit was made, and both are meant to reach production without waiting on a rerun.
-Note this covers the check jobs only — `RELEASE:` still publishes libraries, whereas `HOTFIX:`
-deliberately does not (see `templates/library/publish.yml`).
+Functional tests are automatic in both cases (they used to be manual on MRs). Check jobs are `interruptible: true`.
 
 ```yaml
-.rules_for_tests: &rules_for_tests
+.rules_for_tests:
   rules:
     - if: '$CI_COMMIT_TITLE =~ /^(HOTFIX|RELEASE):/'
       when: never
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-```
-
-### INF-003.3: Functional tests — manual on MR, automatic on protected branches
-
-Functional tests have different behavior depending on context:
-- On **MRs**: Manual trigger (requires developer to click "play")
-- On **protected branches**: Automatic after static analysis passes
-
-This ensures:
-- Developers can choose when to run resource-intensive tests during MR review
-- Code merged to protected branches is always tested before deployment
-
-```yaml
-.rules_for_functional_tests: &rules_for_functional_tests
-  rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
+    - if: '$CI_PIPELINE_SOURCE == "pipeline" && $RELEASE_VERSION'   # INF-008 release pipeline
       when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: manual
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-      when: on_success
+    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/ && $CI_COMMIT_TITLE !~ /^Merge/'
 ```
 
-### INF-003.4: Build and deploy — protected branches only, after tests pass
+### INF-003.3: Commit-Title Prefixes
 
-Build and deploy jobs run only on pushes to protected branches (`main`, `master`, `stage`) and only after functional tests pass:
+| Prefix | Pipeline | Checks | Build + deploy | Library publish / PDF render |
+|--------|----------|--------|----------------|------------------------------|
+| `HOTFIX:` | yes | **skipped** | immediately | **skipped** |
+| `RELEASE:` | yes | **skipped** | immediately | yes |
+| `DEV:`, `DOCS:` | **none** on a push to `main` / `master`, only when the project sets `TRIVIAL_COMMIT_SKIP: "true"` | — | — | — |
+| anything else | yes | yes | after checks pass | yes |
+
+- `HOTFIX:` and `RELEASE:` carry work verified before the commit (locally or in the MR) and are meant to reach production without waiting for a rerun. They are not a way around failing checks.
+- `DEV:` / `DOCS:` (developer tooling, documentation) save runner time. The skip is **opt-in**: in libraries and documentation repositories a push to `main` publishes something, so a skipped pipeline would be a silent regression.
+- GitLab reads only the title of the **last** commit of a push. A `DOCS:` commit on top of code changes skips the pipeline for the whole push, so a project with `TRIVIAL_COMMIT_SKIP` must guard the push scope (e.g. a pre-push hook such as `tools/qa/check-ci-skip.sh` in tmp-backend).
+- Tags, MRs, schedules, triggers and "Run pipeline" are never skipped.
 
 ```yaml
-.rules_for_build: &rules_for_build
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
   rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
+    - if: '$TRIVIAL_COMMIT_SKIP == "true" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^(main|master)$/ && $CI_COMMIT_TITLE =~ /^(DEV|DOCS):/'
       when: never
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-      when: on_success
+    - when: always
 ```
 
-> **Important:** On protected branches, functional tests run automatically after static analysis. Build and deploy stages run only after tests pass successfully. This ensures production/stage deployments always have passing tests.
+### INF-003.4: Build and Deploy Only on Protected Branches, After Checks
+
+Build and deploy jobs run only on pushes to protected branches, never on MRs: `main` / `master` → production (`.rules_prod`), `stage` → stage (`.rules_stage`). Deploy `needs` its build jobs; with normal commits the checks gate the build, with `HOTFIX:` / `RELEASE:` the build starts immediately.
+
+Build, deploy, publish and release jobs are **not** interruptible: a newer push must not stop a deploy halfway (server left after `down` without `up`).
+
+### INF-003.5: Deploy over SSH with Environment-Scoped Variables
+
+Deploy jobs extend `.ssh_deploy` and use `SSH_TARGET` and `SSH_PRIVATE_KEY` scoped to the GitLab environment (`production`, `stage`). Production variables are **protected**. Jobs that only talk to a remote Docker over SSH run without the local Docker-in-Docker service (`services: []`).
 
 ## Correct Usage
 
-### Full `.gitlab-ci.yml`
-
 ```yaml
-image: docker:20.10
-
-services:
-  - docker:20.10-dind
-
 variables:
-  DOCKER_HOST: tcp://docker:2375
-  DOCKER_DRIVER: overlay2
-  DOCKER_TLS_CERTDIR: ""
-  FF_NETWORK_PER_BUILD: 1
+  TRIVIAL_COMMIT_SKIP: "true"     # optional, see INF-003.3
 
-stages:
-  - static_analysis
-  - test
-  - build
-  - deploy
+include:
+  - project: 'sh/tmp-infra'
+    ref: v1
+    file:
+      - '/templates/common.yml'
+      - '/templates/security.yml'
+      - '/templates/debug.yml'
+      - '/templates/docker-app-php-proxy-nginx/static-analysis.yml'
+      - '/templates/docker-app-php-proxy-nginx/test.yml'
+      - '/templates/docker-app-php-proxy-nginx/build.yml'
+      - '/templates/docker-app-php-proxy-nginx/deploy.yml'
 
-# -------------------- Workflow --------------------
-# Skip entire pipeline for HOTFIX commits
-
-workflow:
-  rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
-      when: never
-    - when: always
-
-# -------------------- Reusable Rules --------------------
-
-.rules_for_tests: &rules_for_tests
-  rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-
-.rules_for_functional_tests: &rules_for_functional_tests
-  rules:
-    - if: '$CI_COMMIT_TITLE =~ /^HOTFIX:/'
-      when: never
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: manual
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-      when: on_success
-
-.before_script_template: &prepare-ssh
-  before_script:
-    - 'command -v ssh-agent >/dev/null || ( apk add --update openssh )'
-    - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - ssh-keyscan $VM_IP_ADDRESS >> ~/.ssh/known_hosts
-    - chmod 644 ~/.ssh/known_hosts
-    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh -o StrictHostKeyChecking=no $VM_USER@$VM_IP_ADDRESS "ls -l -a"
-
-# -------------------- Static Analysis --------------------
-
-phpcs:
+# project-specific jobs reuse the template rules
+check_translations:
   stage: static_analysis
-  <<: *rules_for_tests
+  interruptible: true
+  extends: .rules_for_tests
   script:
-    - docker-compose -f docker-compose.gitlab-qa.yml run --rm tests_phpcs
-
-phpstan:
-  stage: static_analysis
-  <<: *rules_for_tests
-  script:
-    - docker-compose -f docker-compose.gitlab-qa.yml run --rm tests_phpstan
-
-tests_unit:
-  stage: static_analysis
-  <<: *rules_for_tests
-  script:
-    - docker-compose -f docker-compose.gitlab-qa.yml run --rm tests_unit
-
-# -------------------- Tests --------------------
-
-functional_tests:
-  stage: test
-  <<: *rules_for_functional_tests
-  before_script:
-    - apk add --no-cache bash
-  script:
-    - chmod +x ./tools/test/test.sh
-    - bash tools/test/test.sh
-
-# -------------------- Build: Production --------------------
-
-build_app_production:
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master)$/'
-      when: on_success
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username "$CI_REGISTRY_USER" --password-stdin
-    - docker build -f docker/app/Dockerfile --target prod -t $CI_REGISTRY/$CI_PROJECT_PATH/app:prod .
-    - docker push $CI_REGISTRY/$CI_PROJECT_PATH/app --all-tags
-
-build_proxy_production:
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master)$/'
-      when: on_success
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username "$CI_REGISTRY_USER" --password-stdin
-    - docker build -f docker/proxy/Dockerfile -t $CI_REGISTRY/$CI_PROJECT_PATH/proxy:prod .
-    - docker push $CI_REGISTRY/$CI_PROJECT_PATH/proxy --all-tags
-
-# -------------------- Deploy: Production --------------------
-
-deploy_production:
-  image: alpine:3.17
-  stage: deploy
-  <<: *prepare-ssh
-  needs:
-    - job: build_app_production
-    - job: build_proxy_production
-  rules:
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master)$/'
-      when: on_success
-  script:
-    - scp -i ~/.ssh/id_rsa docker-compose.prod.yml $VM_USER@$VM_IP_ADDRESS:~/docker-compose.prod.yml
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -f docker-compose.prod.yml pull && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -f docker-compose.prod.yml down --remove-orphans && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -f docker-compose.prod.yml up --build --force-recreate -d && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -f docker-compose.prod.yml exec app sh -c 'chmod +x ./tools/prod/post_deploy.sh && ./tools/prod/post_deploy.sh && exit' && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker system prune -af --volumes && exit"
-
-# -------------------- Build: Stage --------------------
-
-build_app_stage:
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "stage"'
-      when: on_success
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username "$CI_REGISTRY_USER" --password-stdin
-    - docker build -f docker/app/Dockerfile --target stage -t $CI_REGISTRY/$CI_PROJECT_PATH/app:stage .
-    - docker push $CI_REGISTRY/$CI_PROJECT_PATH/app:stage
-
-build_proxy_stage:
-  stage: build
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "stage"'
-      when: on_success
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY --username "$CI_REGISTRY_USER" --password-stdin
-    - docker build -f docker/proxy/Dockerfile --target stage -t $CI_REGISTRY/$CI_PROJECT_PATH/proxy:stage .
-    - docker push $CI_REGISTRY/$CI_PROJECT_PATH/proxy:stage
-
-# -------------------- Deploy: Stage --------------------
-
-deploy_stage:
-  image: alpine:3.17
-  stage: deploy
-  <<: *prepare-ssh
-  variables:
-    VM_IP_ADDRESS: $STAGE_VM_IP_ADDRESS
-    VM_USER: $STAGE_VM_USER
-  needs:
-    - job: build_app_stage
-    - job: build_proxy_stage
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "stage"'
-      when: on_success
-  script:
-    - scp -i ~/.ssh/id_rsa docker-compose.stage.yml $VM_USER@$VM_IP_ADDRESS:~/docker-compose.stage.yml
-    - scp -i ~/.ssh/id_rsa .env.stage $VM_USER@$VM_IP_ADDRESS:~/.env.stage
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -p backend-stage -f docker-compose.stage.yml pull && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -p backend-stage -f docker-compose.stage.yml down --remove-orphans && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -p backend-stage -f docker-compose.stage.yml --env-file .env.stage up --build --force-recreate -d && exit"
-    - ssh $VM_USER@$VM_IP_ADDRESS "docker compose -p backend-stage -f docker-compose.stage.yml exec app sh -c 'chmod +x ./tools/stage/post_deploy.sh && ./tools/stage/post_deploy.sh && exit' && exit"
+    - docker compose run --rm app bin/console lint:translations
 ```
 
 ## Violation
 
-### Missing HOTFIX bypass
+### Copied jobs instead of the templates, `ref: main`
 
 ```yaml
-# WRONG: No workflow rule to skip HOTFIX commits
-# All commits trigger the pipeline, including emergency hotfixes
-
-stages:
-  - static_analysis
+include:
+  - project: 'sh/tmp-infra'
+    ref: main                      # ❌ INF-003.1: pin a version tag
+stages:                            # ❌ INF-003.1: stages come from common.yml
   - test
-  - build
   - deploy
-
-phpcs:
-  stage: static_analysis
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-  script:
-    - docker-compose -f docker-compose.gitlab-qa.yml run --rm tests_phpcs
+phpstan:                           # ❌ INF-003.1: job copied from the template, rules will drift
+  script: [vendor/bin/phpstan]
 ```
 
-### Missing HOTFIX check in functional tests
+### Bypassing failing checks with a prefix
 
-```yaml
-# WRONG: Functional tests will run even on HOTFIX commits
-# Emergency fixes should bypass all CI stages
-
-functional_tests:
-  stage: test
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: manual
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-      when: on_success
-    # Missing: HOTFIX bypass rule at the start
-  script:
-    - bash tools/test/test.sh
+```text
+HOTFIX: make CI green              ❌ INF-003.3: HOTFIX:/RELEASE: carry verified work, they are not a way around red checks
 ```
 
-### Functional tests always manual
+### `DOCS:` on top of code changes with `TRIVIAL_COMMIT_SKIP`
+
+```text
+git push   # pushes "FEATURE: new invoice export" + "DOCS: readme"
+           ❌ INF-003.3: GitLab reads only the last title, so the feature commit gets no pipeline
+```
+
+### Deploy on a Merge Request, or an interruptible deploy
 
 ```yaml
-# WRONG: Functional tests are manual on protected branches
-# Deployments can happen without tests passing
-
-functional_tests:
-  stage: test
+deploy_production:
+  interruptible: true              # ❌ INF-003.4: a newer push can stop the deploy halfway
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: manual
-    - if: '$CI_COMMIT_BRANCH =~ /^(main|master|stage)$/'
-      when: manual   # Should be: when: on_success
-  script:
-    - bash tools/test/test.sh
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'   # ❌ INF-003.4: deploy only from protected branches
 ```
 
 ## Project Structure
@@ -381,68 +211,63 @@ Both services follow the same multi-stage build pattern with `stage` and `prod` 
 
 ### Custom variables (must be added manually)
 
-| Variable | Description |
-|----------|-------------|
-| `SSH_PRIVATE_KEY` | SSH key for deployment server access |
-| `VM_IP_ADDRESS` | Production server IP |
-| `VM_USER` | Production server SSH user |
-| `STAGE_VM_IP_ADDRESS` | Stage server IP |
-| `STAGE_VM_USER` | Stage server SSH user |
+Set in `Settings → CI/CD → Variables`, scoped to the GitLab environment:
+
+| Variable | Environment | Type | Protected | Masked |
+|----------|-------------|------|-----------|--------|
+| `SSH_TARGET` (`user@host`) | production | Variable | Yes | No |
+| `SSH_PRIVATE_KEY` | production | File | Yes | Yes |
+| `SSH_TARGET` | stage | Variable | No | No |
+| `SSH_PRIVATE_KEY` | stage | File | No | Yes |
+| `TRIVIAL_COMMIT_SKIP` | (project `variables:` in `.gitlab-ci.yml`) | — | — | — |
+
+`SSH_PRIVATE_KEY` may be stored raw or base64-encoded (one line); `.ssh_deploy` accepts both.
 
 ### Setting variables via GitLab CLI (`glab`)
 
-Install the GitLab CLI: https://gitlab.com/gitlab-org/cli
-
 ```bash
-# Set all required custom CI/CD variables for a project
-# Registry variables (CI_REGISTRY, CI_REGISTRY_USER, CI_REGISTRY_PASSWORD) are built-in — no setup needed
-# Use --masked for sensitive values (keys) and --protected to limit to protected branches
+# 1. Dedicated deploy key (do NOT reuse personal keys), public part on the target server
+ssh-keygen -t ed25519 -C "gitlab-ci-deploy" -f ~/.ssh/gitlab_deploy_key -N ""
+ssh-copy-id -i ~/.ssh/gitlab_deploy_key.pub deploy@10.0.0.1
 
-# SSH key for deployment
-# 1. Generate a dedicated deploy key (do NOT reuse personal keys)
-#    ssh-keygen -t ed25519 -C "gitlab-ci-deploy" -f ~/.ssh/gitlab_deploy_key -N ""
-# 2. Add the public key to the target server(s)
-#    ssh-copy-id -i ~/.ssh/gitlab_deploy_key.pub deploy@10.0.0.1
-#    ssh-copy-id -i ~/.ssh/gitlab_deploy_key.pub deploy@10.0.0.2
-# 3. Store the private key as a CI/CD variable (--type file for multiline SSH keys)
-glab variable set SSH_PRIVATE_KEY --value "$(cat ~/.ssh/gitlab_deploy_key)" --type file --masked --protected
+# 2. Environment-scoped variables
+glab variable set SSH_PRIVATE_KEY --value "$(cat ~/.ssh/gitlab_deploy_key)" --type file --masked --protected --scope production
+glab variable set SSH_TARGET --value "deploy@10.0.0.1" --protected --scope production
+glab variable set SSH_PRIVATE_KEY --value "$(cat ~/.ssh/gitlab_deploy_key)" --type file --masked --scope stage
+glab variable set SSH_TARGET --value "deploy@10.0.0.2" --scope stage
 
-# Production server
-glab variable set VM_IP_ADDRESS --value "10.0.0.1" --protected
-glab variable set VM_USER --value "deploy" --protected
-
-# Stage server
-glab variable set STAGE_VM_IP_ADDRESS --value "10.0.0.2" --protected
-glab variable set STAGE_VM_USER --value "deploy" --protected
-```
-
-```bash
-# Verify all variables are set
+# 3. Verify
 glab variable list
 ```
 
-```bash
-# Update an existing variable
-glab variable update VM_IP_ADDRESS --value "10.0.0.5" --protected
-```
+> **Note:** Use `--masked` for secrets so they never appear in job logs. Protected variables reach only pipelines on protected refs (branches here; release tags in INF-008).
 
-```bash
-# Set variables for a specific project (when not in the project directory)
-glab variable set VM_IP_ADDRESS --value "10.0.0.1" --protected --repo "group/project-name"
-```
+## Source
 
-> **Note:** Always use `--masked` for secrets (passwords, tokens, keys) to prevent them from appearing in job logs. Use `--protected` to ensure variables are only available in pipelines running on protected branches.
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-003.1 (shared templates) | TMP decision | one place for pipeline rules across all TMP projects |
+| INF-003.1 (pin `ref:` to a tag) | Industry convention | pinning dependencies to released versions; GitLab `include:project` accepts a tag as `ref` |
+| INF-003 (stage names and order) | TMP decision | defined in `sh/tmp-infra/templates/common.yml`; note: GitLab's default stages are build, test, deploy |
+| INF-003.2 (checks on MRs and before deploy) | Industry convention | GitLab merge request pipelines; Continuous Delivery (Humble & Farley): only builds that passed checks are promoted |
+| INF-003.2 (skip after `Merge` commits) | TMP decision | the MR pipeline already ran the same checks |
+| INF-003.3 (`HOTFIX:` / `RELEASE:` skip checks) | TMP decision | verified work reaches production without a rerun — note: Continuous Delivery sends every change, including emergency fixes, through the full pipeline |
+| INF-003.3 (`DEV:` / `DOCS:` skip, opt-in) | TMP decision | saves runner time; GitLab's own `[skip ci]` works the same way per push |
+| INF-003.4 (deploy on push to protected branch) | TMP decision | merge is release in this model; INF-008 is the tag-driven variant |
+| INF-003.4 (no interruptible deploys) | Industry convention | GitLab `interruptible` / `auto_cancel` docs: only jobs safe to cancel should be interruptible |
+| INF-003.5 (environment-scoped, protected variables) | Industry convention | GitLab CI/CD variables docs (environment scope, protected, masked) |
+| INF-003.5 (`SSH_TARGET` / `SSH_PRIVATE_KEY`, `.ssh_deploy`) | TMP decision | names used by the shared templates |
 
 ## Rationale
 
-1. **Manual tests on MRs, automatic on protected branches**: On MRs, functional tests are manual because they require external services and take time — developers trigger them when ready. On protected branches, tests run automatically to ensure deployed code is always validated.
+1. **One pipeline definition**: rules live in `sh/tmp-infra`, projects only include them. A fix in the template reaches every project with the next `ref` bump, without copy-paste drift.
 
-2. **HOTFIX bypass**: Emergency fixes to production need to skip the pipeline to minimize downtime. The `HOTFIX:` prefix provides an explicit, auditable opt-out mechanism.
+2. **Checks before every deploy**: MRs and protected branches run the same scanners, static analysis and tests, so nothing reaches production without them, except for the explicit, auditable prefixes.
 
-3. **Docker-in-Docker execution**: All test and analysis jobs run inside Docker containers via `docker-compose.gitlab-qa.yml`, ensuring environment parity between local development and CI.
+3. **Explicit fast paths**: `HOTFIX:` and `RELEASE:` are visible in the history. Anyone can see which deploys skipped checks and why.
 
-4. **Separate app/proxy builds**: Independent build jobs allow proxy-only or app-only deploys, reducing build times when only one service changes.
+4. **Runner time where it matters**: `DEV:` / `DOCS:` commits and superseded check jobs (`interruptible`) don't occupy runners; deploys are never cut in half.
 
-5. **Sequential dependencies on protected branches**: Static analysis → functional tests → build → deploy. Each stage depends on the previous passing, ensuring quality gates before deployment.
+5. **Least privilege for secrets**: production SSH keys are protected and environment-scoped, so MR pipelines and feature branches never see them.
 
 <!-- bump: 2026-05-04T20:56:07Z -->

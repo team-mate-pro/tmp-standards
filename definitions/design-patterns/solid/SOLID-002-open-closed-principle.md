@@ -193,6 +193,14 @@ if ($isBusinessCustomer) {
 
 **Why it violates OCP:** New invoice types require adding new conditionals. An invoice type checker registry would allow extension without modification.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| SOLID-002 | Industry convention | Bertrand Meyer, Object-Oriented Software Construction (1988); Robert C. Martin, Agile Software Development (2002) — note: Martin accepts that no module is fully closed ("strategic closure") |
+| SOLID-002 (no type/action `switch` chains) | Industry convention | Martin Fowler, Refactoring: Replace Conditional with Polymorphism; GoF Strategy |
+| SOLID-002 (handler registries via tagged services) | TMP decision | Symfony `#[AutoconfigureTag]` registries are our preferred way to add variants without editing existing code |
+
 ## Rationale
 
 1. **Safe Extension**: New behavior is added by creating new classes, not editing existing ones — reducing regression risk.

@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-16
+
+### Added
+- Pochodzenie reguł we wszystkich standardach (sekcja `Source`)
+  - standard branżowy, konwencja branżowa albo decyzja TMP
+  - źródło przy każdej regule, rozbieżności między źródłami opisane
+  - wymagane dla nowych definicji (`CLAUDE.md`, readme)
+  - review podaje pochodzenie przy każdej uwadze
+
+### Changed
+- INF-003 zgodny z szablonami `sh/tmp-infra`
+  - include szablonów przypięty do taga, etapy z `common.yml`
+  - testy na MR automatycznie, nie ręcznie
+  - `HOTFIX:` i `RELEASE:` pomijają checki, ale pipeline powstaje
+  - `DEV:` i `DOCS:` bez pipeline'u przy `TRIVIAL_COMMIT_SKIP`
+  - zmienne `SSH_TARGET` / `SSH_PRIVATE_KEY` per środowisko
+- INF-008 opisuje wydania z `templates/release/release.yml`
+  - push na master tylko testuje, produkcja z taga `vX.Y.Z`
+  - blue/green bez przestoju, ręczny rollback
+  - wydanie nie powtarza testów, wymaga zielonego pipeline'u mastera
+  - ochrona gałęzi jak w INF-004
+- Standard `docker system prune -f` ma teraz numer INF-010 (dotąd zdublowany INF-003)
+- Zestawy `tmp:standard:suite` z nowszymi standardami
+- Readme: wszystkie standardy w tabeli
+
+### Fixed
+- INF-002: `composer dump-env` pochodzi z Symfony Flex, alternatywa `dotenv:dump`
+- CC-002: autorem „Fail Fast” jest Jim Shore
+
 ## [1.12.0] - 2026-12-16
 
 ### Added
@@ -163,7 +192,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standard UCB-002: use case musi mieć metodę __invoke()
 - Standard INF-001: Makefile do lokalnego developmentu
 
-[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.12.0...HEAD
+[Unreleased]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.13.0...HEAD
+[1.13.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.12.0...v1.13.0
 [1.12.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.11.0...v1.12.0
 [1.11.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.10.0...v1.11.0
 [1.10.0]: https://gitlab.team-mate.pl/sh/tmp-standards/-/compare/v1.9.0...v1.10.0

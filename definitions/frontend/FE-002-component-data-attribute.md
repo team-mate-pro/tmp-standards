@@ -350,6 +350,14 @@ src/components/AppUserAvatar.vue
 ✖ 2 problems (2 errors, 0 warnings)
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| FE-002 (`data-*` attribute as the hook) | Industry standard | custom data attributes (WHATWG HTML Living Standard) |
+| FE-002 (selectors that survive CSS changes) | Industry convention | Cypress best practices recommend `data-*` attributes for selecting elements; note: Testing Library and Playwright prefer role/label queries and treat test ids as a fallback |
+| FE-002 (`data-component` on the root, value = filename) | TMP decision | component boundaries visible in the DOM for E2E tests, debugging and analytics |
+
 ## Rationale
 
 1. **Testability**: Provides stable selectors for E2E tests that don't break when CSS classes change.

@@ -201,6 +201,13 @@ The only acceptable use of `$this->json()` is for:
 
 Even in these cases, prefer creating a simple DTO with serialization groups.
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-004 (`$this->response()` on `AbstractRestApiController`) | TMP decision | one response envelope and serialization path for all endpoints; note: Symfony docs use `AbstractController::json()` |
+| UCB-004 (`ResultType` to HTTP status mapping) | TMP decision | status-code meanings come from RFC 9110; mapping every `FAILURE` to 400 is a TMP choice |
+
 ## Rationale
 
 1. **Architectural Consistency**: All endpoints behave predictably

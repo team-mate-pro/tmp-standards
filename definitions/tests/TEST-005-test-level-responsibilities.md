@@ -266,6 +266,21 @@ self::assertContains($client->getResponse()->getStatusCode(), [200, 403]);  // �
 - **TEST-005.8:** Deterministic data: no random values in asserted or logic-driving fields, no real sleep or current time
 - **TEST-005.9:** Every assertion must be able to fail; no "200 or 403"
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| TEST-005.1 | Industry convention | test pyramid (Mike Cohn; Ham Vocke, "The Practical Test Pyramid", martinfowler.com); V. Khorikov, *Unit Testing Principles, Practices, and Patterns* — note: the "Testing Trophy" (Kent C. Dodds) and Spotify's "testing honeycomb" favour more integration tests |
+| TEST-005.2 | Industry convention | hexagonal architecture (Alistair Cockburn), use case as the test boundary (Khorikov) |
+| TEST-005.3 | TMP decision | follows from TEST-005.1 and .4; the list of what an HTTP test checks is ours |
+| TEST-005.4 | Industry convention | avoid test duplication across levels (Vocke, "The Practical Test Pyramid"; Khorikov) |
+| TEST-005.5 | TMP decision | measured cost of rebuilding the world per provider case |
+| TEST-005.6 | TMP decision | shared fixtures with per-test rollback — note: G. Meszaros (*xUnit Test Patterns*) and Khorikov recommend a Fresh Fixture by default; we accept a Shared Fixture because rollback removes interacting tests |
+| TEST-005.7 (named fixture data) | Industry convention | Meszaros, *xUnit Test Patterns* (Mystery Guest smell) |
+| TEST-005.7 (separate test-only fixture group) | TMP decision | keeps the development seed fast |
+| TEST-005.8 | Industry convention | Meszaros (Erratic Test, Nondeterministic Test); Martin Fowler, "Eradicating Non-Determinism in Tests" |
+| TEST-005.9 | Industry convention | a test must be able to fail (the premise of mutation testing) |
+
 ## Rationale
 
 1. **Speed**: a Unit test runs in milliseconds, an HTTP test in about a second. Moving variants down makes the suite fast enough to run before every push.

@@ -450,6 +450,29 @@ Dokument zawiera odpowiedzi…            ❌ No draft banner
 - **INF-007.16:** Duplicate or near-duplicate questions are answered once; the remaining occurrences link back to the canonical answer (`patrz [N.K]`).
 - **INF-007.17:** A `Historia zmian dokumentu` / `Document changelog` section at the end logs each post-publication revision (`vX.Y — YYYY-MM-DD — summary`).
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| INF-007.1 | TMP decision | frontmatter keys match TMP's PDF generator (cover, toc, template) |
+| INF-007.2 (`v<major>.<minor>`, draft suffix) | TMP decision | lets the client tell revisions apart; note: not SemVer (no patch) |
+| INF-007.2 (date `YYYY-MM-DD`) | Industry standard | ISO 8601 calendar date |
+| INF-007.3 | TMP decision | `docs/{date-event}/{date-doc}.md` layout groups documents by source event |
+| INF-007.4 | TMP decision | draft banner stops a leaked draft being read as final |
+| INF-007.5 | TMP decision | client must be able to read the document alone |
+| INF-007.6 | TMP decision | legend explains numbering and icons |
+| INF-007.7 | TMP decision | `## [N.0] TOPIC` sections give each area a stable ID |
+| INF-007.8 | TMP decision | anchor, `*Pytanie:*` and `Odpowiedź developera` block make questions linkable |
+| INF-007.9 | TMP decision | stable IDs survive email threads |
+| INF-007.10 | TMP decision | readers are business people |
+| INF-007.11 | TMP decision | separating fixes from features avoids surprises at estimate time |
+| INF-007.12 | TMP decision | TMP's own status taxonomy |
+| INF-007.13 | TMP decision | traceability to INF-006 tickets |
+| INF-007.14 | TMP decision | ties `✅ Zaadresowane` to INF-005 so claims have evidence |
+| INF-007.15 | TMP decision | summary table is the client's single-view dashboard |
+| INF-007.16 | TMP decision | one answer per question keeps the document consistent |
+| INF-007.17 | TMP decision | document revision log |
+
 ## Rationale
 
 1. **One artifact, one source of truth.** Clients routinely receive emails, PDFs, and Jira exports that contradict each other. A single versioned document with a summary table closes that gap — everyone references the same IDs.

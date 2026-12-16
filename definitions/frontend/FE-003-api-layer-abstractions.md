@@ -301,6 +301,16 @@ pages/
         └── index.vue               # imports from api/shops/products/*
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| FE-003.1 | TMP decision | one place to audit and change HTTP calls; a separate API layer is common practice with no single canonical source; note: Nuxt docs call `useFetch` / `$fetch` directly in pages and components |
+| FE-003.2 | TMP decision | response types live next to the call; note: many teams generate types from an OpenAPI spec instead |
+| FE-003.3 | TMP decision | follows from FE-003.1 |
+| FE-003.4 | TMP decision | request bodies typed like responses |
+| FE-003.5 | TMP decision | `api/` and the thin `controller/` layer are the only places allowed to call `$api` |
+
 ## Rationale
 
 - **Type safety** — response shapes are defined once and shared across the codebase

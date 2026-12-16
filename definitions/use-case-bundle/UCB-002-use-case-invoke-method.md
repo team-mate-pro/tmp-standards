@@ -75,6 +75,13 @@ PHPStan error:
 UseCase class "CreateUserUseCase" must have an __invoke method.
 ```
 
+## Source
+
+| Rule | Origin | Reference |
+|------|--------|-----------|
+| UCB-002 (one action per UseCase class) | Industry convention | Command pattern (GoF); one interactor per use case (Clean Architecture, R. C. Martin) |
+| UCB-002 (`__invoke()` as that method, `*UseCase` suffix) | TMP decision | callable objects with one entry point everywhere; GoF uses `execute()` |
+
 ## Rationale
 
 1. **Single Action Pattern**: Each UseCase represents exactly one business action. The `__invoke()` method makes this explicit and enforces the pattern.

@@ -119,6 +119,7 @@ Each standard definition should clearly specify:
 - What it applies to
 - Usage examples (correct implementation)
 - Violation examples (what to avoid)
+- Source: where each rule comes from — **Industry standard** (RFC, PSR, …), **Industry convention** (published guidelines and literature) or **TMP decision** (our own choice)
 - Rationale for the standard
 
 ### Available Standards
@@ -133,24 +134,35 @@ Each standard definition should clearly specify:
 | [CC-003](definitions/clean-code/CC-003-psr3-exception-logging.md) | PSR-3 Exception Logging Context | PHPSTAN + AI |
 | [CC-004](definitions/clean-code/CC-004-no-superglobals-inject-configuration.md) | No Superglobals — Inject Configuration | PHPSTAN + AI |
 | [DP-001](definitions/design-patterns/DP-001-repository-pattern.md) | Repository Pattern | AI |
+| [FE-001](definitions/frontend/FE-001-component-app-prefix.md) | Custom Component App* Prefix Convention | AI |
+| [FE-002](definitions/frontend/FE-002-component-data-attribute.md) | Component data-component Attribute | AI |
+| [FE-003](definitions/frontend/FE-003-api-layer-abstractions.md) | API Layer Abstractions and Type Safety | MANUAL |
 | [INF-001](definitions/infrastructure/INF-001-infrastructure-local-makefile.md) | Local Development Makefile | SCRIPT |
+| [INF-002](definitions/infrastructure/INF-002-php-composer-dump-prod.md) | Composer Environment Dump for Production Builds | AI |
+| [INF-003](definitions/infrastructure/INF-003-cicd-pipeline-docker-gitlab.md) | CI/CD Pipeline with Docker on GitLab | AI |
+| [INF-004](definitions/infrastructure/INF-004-gitlab-merge-request-policy.md) | GitLab Merge Request Policy | MANUAL |
 | [INF-005](definitions/infrastructure/INF-005-changelog-keepachangelog.md) | Changelog (Keep a Changelog) | AI |
 | [INF-006](definitions/infrastructure/INF-006-jira-task-standard.md) | Jira Task Standard | AI + MANUAL |
 | [INF-007](definitions/infrastructure/INF-007-client-feedback-document.md) | Client Feedback & Change Request Document | AI + MANUAL |
-| [INF-008](definitions/infrastructure/INF-008-tag-driven-release-pipeline.md) | Tag-Driven Release Pipeline (alternative to INF-003) | AI + MANUAL |
+| [INF-008](definitions/infrastructure/INF-008-tag-driven-release-pipeline.md) | Tag-Driven Release Pipeline (variant of INF-003, blue/green) | AI + MANUAL |
 | [INF-009](definitions/infrastructure/INF-009-documentation-concise-grouped-entries.md) | Documentation — Concise, Grouped Entries | AI |
+| [INF-010](definitions/infrastructure/INF-010-docker-system-prune-force.md) | Docker System Prune Non-Interactive Mode | AI |
 | [SOLID-001](definitions/design-patterns/solid/SOLID-001-single-responsibility-principle.md) | Single Responsibility Principle (SRP) | AI |
 | [SOLID-002](definitions/design-patterns/solid/SOLID-002-open-closed-principle.md) | Open/Closed Principle (OCP) | AI |
 | [SOLID-003](definitions/design-patterns/solid/SOLID-003-liskov-substitution-principle.md) | Liskov Substitution Principle (LSP) | AI |
 | [SOLID-004](definitions/design-patterns/solid/SOLID-004-interface-segregation-principle.md) | Interface Segregation Principle (ISP) | AI |
 | [SOLID-005](definitions/design-patterns/solid/SOLID-005-dependency-inversion-principle.md) | Dependency Inversion Principle (DIP) | AI |
+| [TEST-001](definitions/tests/TEST-001-unified-phpunit-structure.md) | Unified PHPUnit Test Structure | SCRIPT |
+| [TEST-002](definitions/tests/TEST-002-behavior-focused-given-when-then.md) | Behavior-Focused Tests with Given-When-Then | AI |
+| [TEST-003](definitions/tests/TEST-003-use-case-dto-for-tests.md) | Use Case DTO Classes for Testing | MANUAL |
 | [TEST-004](definitions/tests/TEST-004-no-anonymous-classes.md) | No Anonymous Classes | AI |
 | [TEST-005](definitions/tests/TEST-005-test-level-responsibilities.md) | Test Level Responsibilities and Shared Test Data | AI |
 | [UCB-001](definitions/use-case-bundle/UCB-001-use-case-abstract-dto.md) | UseCase Parameters Must Be Interfaces | PHPSTAN |
 | [UCB-002](definitions/use-case-bundle/UCB-002-use-case-invoke-method.md) | UseCase Must Have Invoke Method | PHPSTAN |
 | [UCB-003](definitions/use-case-bundle/UCB-003-no-auth-in-use-case.md) | No Authorization in UseCase Layer | AI |
-| [UCB-004](definitions/use-case-bundle/UCB-004-controller-must-use-response-method.md) | Controller Must Use $this->response() | MANUAL |
+| [UCB-004](definitions/use-case-bundle/UCB-004-controller-must-use-response-method.md) | Controller Must Use $this->response() | AI |
 | [UCB-005](definitions/use-case-bundle/UCB-005-controller-action-method-suffix.md) | Controller Action Methods Must Have "Action" Suffix | PHPSTAN |
+| [UCB-006](definitions/use-case-bundle/UCB-006-authorization-in-request.md) | Authorization Must Be Handled in Request Class | AI |
 | [UCB-007](definitions/use-case-bundle/UCB-007-no-nested-use-case.md) | UseCase Must Not Depend on Another UseCase | PHPSTAN |
 | [UCB-008](definitions/use-case-bundle/UCB-008-use-case-must-return-result.md) | UseCase Must Return Result | PHPSTAN |
 
@@ -186,7 +198,7 @@ Available suites:
 | Suite | Standards | Description |
 |-------|-----------|-------------|
 | `php-sf-app` | ARCH, CC, SOLID, INF, TEST, UCB | Full check for Symfony applications |
-| `php-lib` | CC, SOLID, TEST | Lighter check for PHP libraries |
+| `php-lib` | CC, SOLID, INF, TEST | Lighter check for PHP libraries |
 | `frontend` | FE | Frontend standards |
 | `infra` | INF | Infrastructure standards |
 
@@ -487,12 +499,13 @@ A definition file must follow this structure:
 **Checklist for new definitions:**
 
 1. Create `definitions/{category}/{PREFIX}-{NUMBER}-{slug}.md` — the definition itself (in English)
-2. Create the check method file alongside it:
+2. Add a `## Source` section with the origin of every rule (see `CLAUDE.md`, "Rule Origin")
+3. Create the check method file alongside it:
    - PHPStan rule → `src/PHPStan/Rules/` + test in `tests/PHPStan/Rules/`
    - AI prompt → `{PREFIX}-{NUMBER}-{slug}.prompt.txt`
    - Script → `{PREFIX}-{NUMBER}-{slug}.sh`
-3. Add the standard to the "Available Standards" table in this `readme.md`
-4. Add a changelog entry in `CHANGELOG.md` under `[Unreleased]`
+4. Add the standard to the "Available Standards" table in this `readme.md`
+5. Add a changelog entry in `CHANGELOG.md` under `[Unreleased]`
 
 ### Maintaining the Changelog
 
