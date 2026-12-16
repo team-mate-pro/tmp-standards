@@ -135,6 +135,7 @@ Each standard definition should clearly specify:
 | [INF-006](definitions/infrastructure/INF-006-jira-task-standard.md) | Jira Task Standard | AI + MANUAL |
 | [INF-007](definitions/infrastructure/INF-007-client-feedback-document.md) | Client Feedback & Change Request Document | AI + MANUAL |
 | [INF-008](definitions/infrastructure/INF-008-tag-driven-release-pipeline.md) | Tag-Driven Release Pipeline (alternative to INF-003) | AI + MANUAL |
+| [INF-009](definitions/infrastructure/INF-009-documentation-concise-grouped-entries.md) | Documentation — Concise, Grouped Entries | AI |
 | [SOLID-001](definitions/design-patterns/solid/SOLID-001-single-responsibility-principle.md) | Single Responsibility Principle (SRP) | AI |
 | [SOLID-002](definitions/design-patterns/solid/SOLID-002-open-closed-principle.md) | Open/Closed Principle (OCP) | AI |
 | [SOLID-003](definitions/design-patterns/solid/SOLID-003-liskov-substitution-principle.md) | Liskov Substitution Principle (LSP) | AI |
@@ -504,9 +505,9 @@ This project follows [INF-005](definitions/infrastructure/INF-005-changelog-keep
    - `### Removed` — deleted standards or rules
    - `### Fixed` — bug fixes in rules or scripts
    - `### Security` — security-related fixes
-3. Write a short, human-readable description in Polish (preferred) or English
+3. Write a short, human-readable description in Polish (preferred) or English — one feature = one bullet with a short label, related points as nested keyword sub-bullets ([INF-009](definitions/infrastructure/INF-009-documentation-concise-grouped-entries.md))
 4. Link to Jira task if applicable: `[TMP-123](https://jira.team-mate.pl/browse/TMP-123)`
-5. Link to `docs/*.md` for complex/critical changes
+5. Link to `docs/changelog-details/{slug}.md` for complex/critical changes
 
 **When releasing a version:**
 

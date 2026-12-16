@@ -52,7 +52,7 @@ RULES TO CHECK
 13. **INF-007.13** — Every Jira link that appears in a developer-answer is also in the summary table row for that question (and vice versa).
 14. **INF-007.14** — For every question marked `✅ Zaadresowane` in the body (or `✅ …` in the summary):
     - There is a matching entry in `CHANGELOG.md` at the repository root (under `[Unreleased]` or a version section) describing the same change, per INF-005.
-    - If the answer links to an extended description, the linked file exists under `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` and the filename matches INF-005.8 (where `{version}` is either `unreleased` while in `[Unreleased]` or the real version once released).
+    - If the answer links to an extended description, the linked file exists under `docs/changelog-details/{slug}.md` and the filename matches INF-005.8 (kebab-case slug, no date or version).
 15. **INF-007.15** — The document ends with a `## Podsumowanie — status zagadnień` (or `## Summary — issue status`) section containing a table with columns `ID | Zagadnienie | Jira | Status`. Every `[N.K]` question that exists in the body has exactly one row; no extra rows, no missing rows. The ID cell is formatted as `[[N.K](#q-N-K)]`.
 16. **INF-007.16** — When the same business topic appears in multiple questions, at most one of them carries the full answer; the others link back (`patrz [N.K]` or similar). Flag cases where two questions give different answers to the same topic.
 17. **INF-007.17** — If the document has been revised after initial publication (version > `v1.0`), a `## Historia zmian dokumentu` / `## Document changelog` section near the end lists each revision on a single line.
@@ -65,7 +65,7 @@ HOW TO REVIEW
 4. Scan the body in order and check INF-007.4 (draft banner) through INF-007.9 (numbering).
 5. For every developer answer, check INF-007.10 (language) and INF-007.11 (feature/fix labelling).
 6. Parse the summary table and validate INF-007.12 / INF-007.13 / INF-007.15.
-7. For every `✅` marker, open `CHANGELOG.md` at the project root and confirm a matching entry exists (INF-007.14). Verify any linked `docs/changelog/*.md` filename matches INF-005.8.
+7. For every `✅` marker, open `CHANGELOG.md` at the project root and confirm a matching entry exists (INF-007.14). Verify any linked `docs/changelog-details/*.md` filename matches INF-005.8.
 8. Check cross-references between questions (INF-007.16) and the document changelog (INF-007.17).
 
 OUTPUT FORMAT

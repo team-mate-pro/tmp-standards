@@ -52,17 +52,18 @@ Categories **must** be in English and in the following order (skip empty categor
 
 ### Change Descriptions
 
-Each entry is a single bullet point (`-`) with a short, understandable description:
+Each entry is one top-level bullet point (`-`) with a short, understandable description, optionally with nested keyword sub-bullets (see [INF-009](./INF-009-documentation-concise-grouped-entries.md)):
 
 - Language: **Polish** (preferred) or English
 - Style: concise, non-technical, human-readable
 - If a change is linked to a Jira task — add a link at the end of the line
-- If a change is critical or complex — add a link to an extended description under `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md`
+- If a change is critical or complex — add a link to an extended description under `docs/changelog-details/{slug}.md`
+- Entry length, grouping per feature/epic and nesting are defined in [INF-009](./INF-009-documentation-concise-grouped-entries.md)
 
 ```markdown
 ### Added
 - Eksport zamówień do pliku CSV [TMP-123](https://jira.team-mate.pl/browse/TMP-123)
-- Automatyczne powiadomienia SMS o statusie dostawy — szczegóły w [docs/changelog/2025-03-15-1.2.0-sms-notifications.md](docs/changelog/2025-03-15-1.2.0-sms-notifications.md)
+- Automatyczne powiadomienia SMS o statusie dostawy — [szczegóły](docs/changelog-details/sms-notifications.md)
 ```
 
 ### Diff Links (at the bottom of the file)
@@ -83,7 +84,7 @@ A version is considered **released** only when the code is running on **producti
 | Deployed to stage / test / preview / QA | `[Unreleased]` |
 | Deployed to production | `## [X.Y.Z] - YYYY-MM-DD` |
 
-The date in the version heading is the **production deployment date** — not the merge date, tag date, or stage-deployment date. The filename date segment in `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` follows the same rule (production release date; use literal `unreleased` while the change is still in `[Unreleased]`).
+The date in the version heading is the **production deployment date** — not the merge date, tag date, or stage-deployment date.
 
 ### Release Workflow
 
@@ -92,18 +93,17 @@ Promoting `[Unreleased]` to a versioned section is part of the production-deploy
 1. Decide the version bump following SemVer.
 2. In `CHANGELOG.md`: rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` using the production deploy date, and add a fresh empty `## [Unreleased]` on top.
 3. Update the diff links at the bottom (`[Unreleased]` now compares against `vX.Y.Z`, add a new `[X.Y.Z]` link).
-4. Rename any `docs/changelog/{date}-unreleased-{slug}.md` files promoted in this release to `{production-date}-{X.Y.Z}-{slug}.md` and update the links in `CHANGELOG.md`.
-5. Commit the changelog bump (typical message: `X.Y.Z: <release summary>`).
-6. Tag that commit `vX.Y.Z` in git and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
-7. Deploy that exact tagged commit to production.
+4. Commit the changelog bump (typical message: `X.Y.Z: <release summary>`).
+5. Tag that commit `vX.Y.Z` in git and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+6. Deploy that exact tagged commit to production.
 
 A `vX.Y.Z` git tag may exist **only** for versions that are actually on production. Do not tag stage/test releases. If a release is cut but rolled back before reaching production, delete the tag and move the entries back under `[Unreleased]` in a follow-up commit.
 
 ## When to Link to an Extended Description
 
-Not every change requires additional documentation. The main `CHANGELOG.md` stays short — extended descriptions live in `docs/changelog/` and are linked from the changelog entry only when the change qualifies.
+Not every change requires additional documentation. The main `CHANGELOG.md` stays short — extended descriptions live in `docs/changelog-details/` and are linked from the changelog entry only when the change qualifies.
 
-Add a link to `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` when:
+Add a link to `docs/changelog-details/{slug}.md` when:
 
 - The change involves **critical business logic** (e.g. a new pricing algorithm)
 - The change is **complex** and requires context, migration steps, or configuration explanation
@@ -111,19 +111,19 @@ Add a link to `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` when:
 
 ### File Location and Naming
 
-Extended descriptions **must** be stored under `docs/changelog/` with the filename format `{YYYY-MM-DD}-{version}-{slug}.md`:
+Extended descriptions **must** be stored under `docs/changelog-details/` with the filename `{slug}.md`:
 
-- `{YYYY-MM-DD}` — **production release date** matching the version where the change lands (for `[Unreleased]` entries use the date of the change; rename the file to the real production-deploy date at release time)
-- `{version}` — target version where the change lands (e.g. `1.2.0`, `2.0.0-rc1`); for changes still in `[Unreleased]` use the literal string `unreleased` (rename to the real version at release time)
-- `{slug}` — short kebab-case identifier describing the change (e.g. `pricing-algorithm`, `sms-notifications`, `auth-migration`)
+- `{slug}` — short kebab-case name of the feature or epic (e.g. `pricing-algorithm`, `sms-notifications`, `two-factor-login`)
+- No date or version in the filename — the changelog section already carries both, so the file is never renamed at release time
+- One file per feature/epic; when the same feature changes again in a later version, extend the existing file instead of creating a new one
 
 Examples:
 
 ```
-docs/changelog/2025-03-15-1.2.0-sms-notifications.md
-docs/changelog/2025-03-15-1.2.0-discount-algorithm.md
-docs/changelog/2026-04-17-2.0.0-auth-migration.md
-docs/changelog/2026-04-22-unreleased-experimental-feature-toggle-semantics.md
+docs/changelog-details/sms-notifications.md
+docs/changelog-details/discount-algorithm.md
+docs/changelog-details/auth-migration.md
+docs/changelog-details/two-factor-login.md
 ```
 
 The main changelog links to the extended description **only when the change is related** — short or obvious entries stay inline without a link.
@@ -166,7 +166,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Eksport zamówień do CSV [TMP-456](https://jira.team-mate.pl/browse/TMP-456)
-- Nowy algorytm naliczania rabatów — szczegóły w [docs/changelog/2025-03-15-1.2.0-discount-algorithm.md](docs/changelog/2025-03-15-1.2.0-discount-algorithm.md)
+- Nowy algorytm naliczania rabatów — [szczegóły](docs/changelog-details/discount-algorithm.md)
 
 ### Changed
 - Zmieniono format odpowiedzi API dla listy produktów
@@ -272,22 +272,22 @@ project/
 ```markdown
 ### Added
 - Kompletna przebudowa silnika naliczania cen z uwzględnieniem rabatów grupowych,
-  promocji czasowych i kuponów  ❌ Complex change without docs/changelog/* link
+  promocji czasowych i kuponów  ❌ Complex change without docs/changelog-details/* link
 ```
 
 ### Extended description in wrong location or with wrong filename
 
 ```markdown
 ### Added
-- Nowy algorytm naliczania rabatów — szczegóły w [docs/discount-algorithm.md](docs/discount-algorithm.md)  ❌ Not under docs/changelog/
-- Nowy algorytm naliczania rabatów — szczegóły w [docs/changelog/discount-algorithm.md](docs/changelog/discount-algorithm.md)  ❌ Missing date and version prefix
-- Nowy algorytm naliczania rabatów — szczegóły w [docs/changelog/2025-03-15-discount-algorithm.md](docs/changelog/2025-03-15-discount-algorithm.md)  ❌ Missing version segment
+- Nowy algorytm naliczania rabatów — [szczegóły](docs/discount-algorithm.md)  ❌ Not under docs/changelog-details/
+- Nowy algorytm naliczania rabatów — [szczegóły](docs/changelog/2025-03-15-1.2.0-discount-algorithm.md)  ❌ Old location and dated filename
+- Nowy algorytm naliczania rabatów — [szczegóły](docs/changelog-details/Discount_Algorithm.md)  ❌ Slug not in kebab-case
 ```
 
 **Correct:**
 ```markdown
 ### Added
-- Nowy algorytm naliczania rabatów — szczegóły w [docs/changelog/2025-03-15-1.2.0-discount-algorithm.md](docs/changelog/2025-03-15-1.2.0-discount-algorithm.md)
+- Nowy algorytm naliczania rabatów — [szczegóły](docs/changelog-details/discount-algorithm.md)
 ```
 
 ### Promoting a version before production deployment
@@ -366,7 +366,7 @@ Stary algorytm nie obsługiwał rabatów grupowych i promocji czasowych łączni
 - **INF-005.5:** Change descriptions in Polish (preferred) or English — short and human-readable
 - **INF-005.6:** Each version with date in `YYYY-MM-DD` format
 - **INF-005.7:** Newest version on top
-- **INF-005.8:** Complex/critical changes with link to an extended description under `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` (inline entries stay in `CHANGELOG.md`; extended descriptions always live in `docs/changelog/` and are linked only when related; use `unreleased` as the version segment for changes still in the `[Unreleased]` section)
+- **INF-005.8:** Complex/critical changes with link to an extended description under `docs/changelog-details/{slug}.md` (inline entries stay in `CHANGELOG.md`; extended descriptions always live in `docs/changelog-details/`, one kebab-case file per feature/epic, without date or version in the filename, and are linked only when related)
 - **INF-005.11:** Extended descriptions are business- and deployment-focused (Problem → Rozwiązanie → Wdrożenie), without file paths, class names, test counts, or implementation walkthroughs — those belong in the MR description, the diff, or an ADR under `docs/architecture/`
 - **INF-005.9:** Task-related changes with Jira link (where applicable)
 - **INF-005.10:** Diff links at the bottom of the file
@@ -383,7 +383,7 @@ Stary algorytm nie obsługiwał rabatów grupowych i promocji czasowych łączni
 
 4. **Change tracking**: Jira links connect the changelog with the business context of the task.
 
-5. **Complexity documentation**: Extended descriptions under `docs/changelog/{date}-{slug}.md` keep `CHANGELOG.md` short and scannable while preserving full context for critical changes. The date-prefixed filename makes chronological ordering and release-based grouping obvious at a glance.
+5. **Complexity documentation**: Extended descriptions under `docs/changelog-details/{slug}.md` keep `CHANGELOG.md` short and scannable while preserving full context for critical changes. A stable, undated filename means links never break at release time.
 
 6. **Semantic Versioning**: Pairing with SemVer makes it easy to understand the scale of changes between versions.
 
@@ -391,6 +391,7 @@ Stary algorytm nie obsługiwał rabatów grupowych i promocji czasowych łączni
 
 ## Related Standards
 
+- [INF-009: Documentation — Concise, Grouped Entries](./INF-009-documentation-concise-grouped-entries.md) - entry length and grouping per feature/epic
 - [INF-004: GitLab Merge Request Policy](./INF-004-gitlab-merge-request-policy.md) - merge request policy
 - [INF-001: Local Development Makefile](./INF-001-infrastructure-local-makefile.md) - local project standards
 

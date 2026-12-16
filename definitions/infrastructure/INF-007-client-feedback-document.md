@@ -16,7 +16,7 @@ Every TMP project that communicates status, change requests and post-session fin
 - **Questions** from the client (post-demo, post-workshop, post-meeting),
 - **Developer answers** (business-language — never code walk-throughs),
 - **Status per issue** — separating fixes, changes and new features,
-- **Links to Jira tickets** and to extended change descriptions (`docs/changelog/...` per INF-005),
+- **Links to Jira tickets** and to extended change descriptions (`docs/changelog-details/...` per INF-005),
 - A **summary table** usable as a single-view status dashboard for the client.
 
 The document complements, but does **not** replace:
@@ -152,7 +152,7 @@ Each question within a section uses **exactly** this shape:
 > Link to related questions in the same document with section IDs ("see `[2.5]`") — never with prose-only references.
 >
 > ✅ **Zaadresowane** — short description of what changed and where it is visible (stage/prod).
->   Link to the extended description under `docs/changelog/{YYYY-MM-DD}-{version}-{slug}.md` (INF-005.11).
+>   Link to the extended description under `docs/changelog-details/{slug}.md` (INF-005.11).
 ```
 
 Components, all required where applicable:
@@ -165,7 +165,7 @@ Components, all required where applicable:
 - **Addressed marker** — `✅ **Zaadresowane**` at the bottom of the answer **only** when:
   1. the fix is running on stage or production, and
   2. a matching `CHANGELOG.md` entry exists under `[Unreleased]` or a released version (INF-005), and
-  3. any extended description lives under `docs/changelog/` with the INF-005.8 filename format.
+  3. any extended description lives under `docs/changelog-details/` with the INF-005.8 filename format.
 - **Open questions back to the business** — when we need the client to decide something, list the concrete questions at the end of the answer (e.g. "Pytania do biznesu:" with bullets). These are never implicit — they must be enumerated so the client can answer each one.
 
 Complex answers may include screenshots placed inline with the question they relate to. Reference them with alt text that describes the content.
@@ -293,7 +293,7 @@ Dokument zawiera odpowiedzi developera na uwagi i pytania zebrane po demo PMP, k
 >
 > Naprawa obejmuje wprowadzenie filtrowania po oznaczeniu dostępu do PMP, które Atinea już dostarcza przy każdej ofercie umownej.
 >
-> ✅ **Zaadresowane** — filtr wdrożony po stronie integracji z Atinea; do listy trafiają wyłącznie oferty z aktywnym dostępem do PMP. Szczegóły: [docs/changelog/2026-04-20-unreleased-pmp-access-filter.md](../changelog/2026-04-20-unreleased-pmp-access-filter.md).
+> ✅ **Zaadresowane** — filtr wdrożony po stronie integracji z Atinea; do listy trafiają wyłącznie oferty z aktywnym dostępem do PMP. Szczegóły: [docs/changelog-details/pmp-access-filter.md](../changelog-details/pmp-access-filter.md).
 
 ## Podsumowanie — status zagadnień
 
@@ -445,7 +445,7 @@ Dokument zawiera odpowiedzi…            ❌ No draft banner
 - **INF-007.11:** Features, changes and fixes are distinguished by using a **different status** from the taxonomy — never grouped under a single catch-all label.
 - **INF-007.12:** Status per question uses exactly one value from the INF-007 status taxonomy (V1 – naprawa / V1 – drobna zmiana wizualna / V1 – zmiana funkcjonalności / Drobna zmiana nie ujęta w specyfikacji / Nowa funkcjonalność / Nie ujęte w specyfikacji / Doprecyzowanie / Informacja).
 - **INF-007.13:** Every Jira ticket referenced in an answer is linked at first mention and in the summary table.
-- **INF-007.14:** `✅ Zaadresowane` is set only when (a) the change is on stage/production, (b) a matching `CHANGELOG.md` entry exists per INF-005, and (c) any extended description lives under `docs/changelog/{date}-{version}-{slug}.md` per INF-005.8/INF-005.11.
+- **INF-007.14:** `✅ Zaadresowane` is set only when (a) the change is on stage/production, (b) a matching `CHANGELOG.md` entry exists per INF-005, and (c) any extended description lives under `docs/changelog-details/{slug}.md` per INF-005.8/INF-005.11.
 - **INF-007.15:** A summary table at the end lists every `[N.K]` with ID (clickable via `#q-N-K`), topic, Jira link(s), and status. No question may be missing from the table.
 - **INF-007.16:** Duplicate or near-duplicate questions are answered once; the remaining occurrences link back to the canonical answer (`patrz [N.K]`).
 - **INF-007.17:** A `Historia zmian dokumentu` / `Document changelog` section at the end logs each post-publication revision (`vX.Y — YYYY-MM-DD — summary`).
@@ -468,7 +468,7 @@ Dokument zawiera odpowiedzi…            ❌ No draft banner
 
 ## Related Standards
 
-- [INF-005: Changelog Following Keep a Changelog](./INF-005-changelog-keepachangelog.md) — `✅ Zaadresowane` items must have a matching `CHANGELOG.md` entry; extended descriptions live under `docs/changelog/`.
+- [INF-005: Changelog Following Keep a Changelog](./INF-005-changelog-keepachangelog.md) — `✅ Zaadresowane` items must have a matching `CHANGELOG.md` entry; extended descriptions live under `docs/changelog-details/`.
 - [INF-006: Jira Task Standard](./INF-006-jira-task-standard.md) — questions linked from the client document point at tickets that follow INF-006.
 - [INF-004: GitLab Merge Request Policy](./INF-004-gitlab-merge-request-policy.md) — the merge / release path that makes "addressed" real.
 
