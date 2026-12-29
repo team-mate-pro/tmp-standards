@@ -20,9 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - INF-003 zgodny z szablonami `sh/tmp-infra`
   - include szablonów przypięty do taga, etapy z `common.yml`
   - testy na MR automatycznie, nie ręcznie
-  - `HOTFIX:` i `RELEASE:` pomijają checki, ale pipeline powstaje
-  - `DEV:` i `DOCS:` bez pipeline'u przy `TRIVIAL_COMMIT_SKIP`
-  - zmienne `SSH_TARGET` / `SSH_PRIVATE_KEY` per środowisko
+  - commity HOTFIX i RELEASE pomijają checki, ale pipeline powstaje
+  - commity DEV i DOCS bez pipeline'u przy `TRIVIAL_COMMIT_SKIP`
+  - adres serwera i klucz SSH w osobnych zmiennych per środowisko
 - INF-008 opisuje wydania z `templates/release/release.yml`
   - push na master tylko testuje, produkcja z taga `vX.Y.Z`
   - blue/green bez przestoju, ręczny rollback
@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Readme: wszystkie standardy w tabeli
 
 ### Fixed
-- INF-002: `composer dump-env` pochodzi z Symfony Flex, alternatywa `dotenv:dump`
+- INF-002: `composer dump-env` pochodzi z Symfony Flex, alternatywa: komenda dotenv:dump
 - CC-002: autorem „Fail Fast” jest Jim Shore
 
 ## [1.12.0] - 2026-12-16
